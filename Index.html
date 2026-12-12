@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>شعبة التعقيم</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#f4f1fb">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="التعقيم">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="config.js"></script>
+<script>window.OneSignalDeferred=window.OneSignalDeferred||[];</script>
+<script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
+<style>
+:root{color-scheme:light;--bg:#f4f1fb;--card:#fff;--ink:#2a2240;--mut:#6a6385;--line:#ece8f6;--acc:#6d4aff;--accs:#efeaff;--pink:#c8336b;--pinks:#ffe9f1;--amb:#8f5100;--ambs:#fff1dd;--field:#faf8ff;--fieldb:#e4def4}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Readex Pro",system-ui,sans-serif;overflow-x:clip;padding-bottom:env(safe-area-inset-bottom)}
+h1,h2,h3{margin:0;line-height:1.2}
+button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+body.admin .wrap{max-width:1040px}
+header.top{padding:calc(18px + env(safe-area-inset-top)) 0 4px}
+.toprow{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.toprow p{margin:0;font-size:14px;color:var(--mut)}
+.toprow h1{font-size:26px;margin-top:2px}
+.logo{width:44px;height:44px;border-radius:14px;background:var(--acc);color:#fff;display:flex;align-items:center;justify-content:center;flex:none}
+.logo svg{width:24px;height:24px}
+#langBtn{min-height:40px;border:1px solid var(--fieldb);background:var(--card);border-radius:999px;padding:0 14px;font-weight:600;font-size:14px;cursor:pointer}
+.tabs{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0 8px}
+.tabs .row{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.tabs .row::-webkit-scrollbar{display:none}
+.tabs button{flex:1 0 auto;min-height:44px;border:0;border-radius:14px;padding:0 14px;font-weight:600;font-size:15px;cursor:pointer;background:transparent;color:var(--mut);white-space:nowrap}
+.tabs button.on{background:var(--card);color:var(--acc);box-shadow:0 2px 10px rgba(80,60,160,.10)}
+.tabs .badge{display:inline-block;min-width:20px;margin-inline-start:6px;padding:0 6px;border-radius:999px;background:var(--pink);color:#fff;font-size:12px;line-height:20px}
+#status{font-size:14px;color:var(--mut);padding:8px 0}
+.banner{margin:6px 0 10px;padding:12px 14px;border-radius:16px;background:var(--ambs);color:var(--amb);font-size:14px;font-weight:500}
+section{padding:6px 0 48px;display:flex;flex-direction:column;gap:14px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px;align-items:start}
+.card{background:var(--card);border-radius:22px;padding:18px;box-shadow:0 6px 20px rgba(80,60,160,.07);display:flex;flex-direction:column;gap:10px}
+.card h2{font-size:20px}
+.note{margin:0;color:var(--mut);font-size:14px}
+label{font-weight:600;font-size:14px}
+.f{display:flex;flex-direction:column;gap:6px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+input,select,textarea{width:100%;min-height:48px;padding:8px 14px;border:1px solid var(--fieldb);border-radius:14px;background:var(--field)}
+textarea{min-height:96px;resize:vertical;line-height:1.6}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.btn{min-height:50px;border:0;border-radius:16px;background:var(--acc);color:#fff;font-weight:700;font-size:16px;cursor:pointer;padding:0 20px}
+.btn.sm{min-height:42px;font-size:14px;border-radius:12px;padding:0 14px}
+.btn.ghost{background:var(--accs);color:var(--acc)}
+.btn.plain{background:var(--bg);color:var(--ink)}
+.btn:disabled{opacity:.6;cursor:wait}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{flex:1 1 140px;min-height:46px;border:0;border-radius:14px;font-weight:600;font-size:14px;cursor:pointer;background:var(--bg);color:var(--ink);padding:0 10px}
+.seg button.on{background:var(--acc);color:#fff}
+.msg{padding:12px 14px;border-radius:14px;font-size:15px;display:none}
+.msg.ok{display:block;background:var(--accs);border-inline-start:4px solid var(--acc)}
+.msg.bad{display:block;background:var(--pinks);border-inline-start:4px solid var(--pink)}
+.msg.wait{display:block;background:var(--ambs);border-inline-start:4px solid var(--amb)}
+.closed{padding:16px;border-radius:16px;background:var(--bg);color:var(--mut)}
+.who{padding:10px 14px;border-radius:14px;background:var(--bg);font-weight:600}
+.list{list-style:none;margin:0;padding:0}
+.list li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--line)}
+.list li:last-child{border-bottom:0}
+.list small{display:block;color:var(--mut);font-size:13px}
+.lnk{background:none;border:0;color:var(--pink);font-weight:600;cursor:pointer;min-height:44px;padding:0 6px;flex:none}
+.tag{display:inline-block;padding:1px 10px;border-radius:999px;font-size:12px;font-weight:700;white-space:nowrap;background:var(--accs);color:var(--acc)}
+.tag.wait{background:var(--ambs);color:var(--amb)}.tag.bad{background:var(--pinks);color:var(--pink)}.tag.mut{background:var(--bg);color:var(--mut)}
+.meter{height:10px;border-radius:999px;background:var(--bg);overflow:hidden}
+.meter>div{height:100%;border-radius:999px;background:var(--acc)}
+.meter.full>div{background:var(--pink)}
+.left{font-size:14px;font-weight:600;color:var(--acc)}
+.racks{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:12px}
+.rack{background:var(--card);border-radius:18px;padding:14px;box-shadow:0 4px 14px rgba(80,60,160,.06);border:1px solid transparent}
+.rack.full{background:var(--pinks);border-color:#f4bfd2}
+.rack h4{margin:0 0 6px;font-size:14px;display:flex;justify-content:space-between;gap:8px}
+.rack h4 small{color:var(--mut);font-weight:500;white-space:nowrap}
+.people{list-style:none;margin:0;padding:0;display:grid;gap:3px}
+.p{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--mut)}
+.p svg{width:20px;height:20px;flex:none;fill:#d4cde8}
+.p.on{color:var(--ink);font-weight:600}.p.on svg{fill:var(--acc)}
+.rack.full .p.on svg{fill:var(--pink)}
+.p.wt{color:var(--amb)}.p.wt svg{fill:none;stroke:var(--amb);stroke-width:1.2;stroke-dasharray:2 1.5}
+.pend li{flex-wrap:wrap}
+.acts{display:flex;gap:8px}
+.mnav{display:flex;align-items:center;gap:10px}
+.mnav h2{flex:1;font-size:20px;text-align:center}
+.mnav .btn{min-width:48px}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tile{background:var(--card);border-radius:20px;padding:16px;box-shadow:0 6px 20px rgba(80,60,160,.07)}
+.tile p{margin:0;font-size:13px;color:var(--mut)}
+.tile b{display:block;font-size:clamp(24px,7vw,32px);line-height:1.2;margin-top:2px}
+.rank{display:flex;flex-direction:column;gap:5px;padding:6px 0}
+.rank .top{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px}
+.rank .top span{display:flex;align-items:center;gap:8px}
+.rank .num{color:var(--mut);font-weight:600;min-width:18px}
+.bar{height:8px;border-radius:999px;background:var(--bg)}
+.bar>div{height:100%;border-radius:999px;background:var(--acc)}
+.wk{background:var(--card);border-radius:20px;overflow:hidden;box-shadow:0 6px 20px rgba(80,60,160,.07)}
+.wk>header{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:12px 16px;background:var(--accs);font-weight:700}
+.wk>header span{color:var(--mut);font-weight:500}
+.wk .body{padding:6px 16px 12px}
+.area{display:grid;grid-template-columns:150px minmax(0,1fr);gap:8px;padding:9px 0;border-bottom:1px solid var(--line)}
+.area:last-child{border-bottom:0}
+.area>b{font-size:14px}.area>b small{display:block;color:var(--mut);font-weight:400;font-size:12px}
+.area.pm>b{color:var(--acc)}
+@media(max-width:560px){.area{grid-template-columns:minmax(0,1fr)}}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:3px 12px;font-size:14px;min-height:32px}
+button.chip{cursor:pointer}
+.chip.sel{background:var(--acc);color:#fff;border-color:var(--acc)}
+.chip.warn{border-color:#f4bfd2;background:var(--pinks)}
+.chip em{font-style:normal;color:var(--mut);font-size:12px;margin-inline-start:4px}.chip.sel em{color:#fff}
+.tools{display:flex;gap:8px;flex-wrap:wrap}
+.empty{color:var(--mut);padding:20px;border:1px dashed var(--fieldb);border-radius:18px;text-align:center}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:start;vertical-align:top}
+td.n,th.n{text-align:center;font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto}
+.win{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 0;border-bottom:1px solid var(--line)}
+.st-on{color:var(--acc);font-weight:700}.st-off{color:var(--pink);font-weight:700}
+.gate{position:fixed;inset:0;z-index:20;background:rgba(42,34,64,.45);display:flex;align-items:flex-end;justify-content:center;padding:16px}
+.gate .card{width:100%;max-width:480px;max-height:92vh;overflow:auto;margin-bottom:env(safe-area-inset-bottom)}
+.steps{margin:0;padding-inline-start:20px;display:grid;gap:4px;font-size:15px}
+.pstate{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:14px;background:var(--bg);font-weight:600}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--pink);flex:none}.dot.on{background:#1f9e6a}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div class="toprow">
+    <div style="display:flex;align-items:center;gap:12px">
+      <div class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="16" rx="3"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4M8.5 14.5l2.5 2.5 4.5-4.5"/></svg></div>
+      <div><p id="sub"></p><h1 data-i="title"></h1></div>
+    </div>
+    <button id="langBtn" type="button">English</button>
+  </div>
+</div></header>
+<nav class="tabs" id="tabsBar" hidden><div class="wrap"><div class="row" id="tabs"></div></div></nav>
+<main class="wrap">
+<div id="status"></div>
+<div class="banner" id="banner" hidden></div>
+
+<!-- ============ login ============ -->
+<section id="login" hidden>
+  <form class="card" id="loginForm" style="max-width:460px;margin:8px auto 0;width:100%">
+    <h2 data-i="loginTitle"></h2>
+    <p class="note" data-i="loginNote"></p>
+    <div class="f"><label for="lUser" data-i="user"></label><input id="lUser" autocomplete="username" autocapitalize="none" dir="ltr"></div>
+    <div class="f"><label for="lPass" data-i="pass"></label><input id="lPass" type="password" autocomplete="current-password" dir="ltr"></div>
+    <button class="btn" data-i="signIn"></button>
+    <div class="msg" id="lMsg" role="status"></div>
+  </form>
+</section>
+
+<!-- ============ employee: leave ============ -->
+<section id="leave" hidden>
+  <div class="card">
+    <h2 data-i="reqTitle"></h2>
+    <div class="closed" id="reqClosed" hidden></div>
+    <form id="reqForm" style="display:flex;flex-direction:column;gap:10px">
+      <div class="two">
+        <div class="f"><label for="from" data-i="from"></label><input type="date" id="from"></div>
+        <div class="f"><label for="to" data-i="to"></label><input type="date" id="to"></div>
+      </div>
+      <button class="btn" data-i="submit"></button>
+    </form>
+    <div class="msg" id="msg" role="status"></div>
+  </div>
+  <div class="card">
+    <h2 data-i="myLeaves"></h2>
+    <p class="note" data-i="myLeavesNote"></p>
+    <ul class="list" id="mine"></ul>
+  </div>
+</section>
+
+<!-- ============ employee: permission ============ -->
+<section id="perm" hidden>
+  <div class="card">
+    <h2 data-i="permTitle"></h2>
+    <div class="meter" id="permMeter"><div></div></div>
+    <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><span class="note" id="permUsed"></span><span class="left" id="permLeft"></span></div>
+    <form id="permForm" style="display:flex;flex-direction:column;gap:10px">
+      <div class="two">
+        <div class="f"><label for="pDate" data-i="date"></label><input type="date" id="pDate"></div>
+        <div class="f"><label for="pTime" data-i="outTime"></label><input type="time" id="pTime" value="09:00"></div>
+      </div>
+      <div class="f"><label for="pDur" data-i="duration"></label><select id="pDur"></select></div>
+      <div class="f"><label for="pReason"><span data-i="reason"></span> <span style="color:var(--pink)">*</span></label><textarea id="pReason" maxlength="300"></textarea></div>
+      <button class="btn" data-i="submit"></button>
+    </form>
+    <div class="msg" id="permMsg" role="status"></div>
+  </div>
+  <div class="card">
+    <h2 data-i="myPerms"></h2>
+    <ul class="list" id="myPerms"></ul>
+  </div>
+</section>
+
+<!-- ============ employee: roster preferences ============ -->
+<section id="prefs" hidden>
+  <div class="card">
+    <h2 data-i="prefsTitle"></h2>
+    <p class="note" data-i="prefsNote"></p>
+    <div class="closed" id="prefClosed" hidden></div>
+    <form id="prefForm" style="display:flex;flex-direction:column;gap:10px">
+      <div class="f"><label for="pMonth" data-i="month"></label><select id="pMonth"></select></div>
+      <div class="seg" role="group"><button type="button" class="on" data-ptype="want" data-i="want"></button><button type="button" data-ptype="cant" data-i="cant"></button></div>
+      <div class="f"><label for="pWeek" data-i="week"></label><select id="pWeek"></select></div>
+      <div class="f"><label for="pWeek2" data-i="week2"></label><select id="pWeek2"></select></div>
+      <div class="f"><label for="pNote" data-i="noteOpt"></label><input id="pNote" maxlength="200"></div>
+      <button class="btn" data-i="submit"></button>
+    </form>
+    <div class="msg" id="pMsg" role="status"></div>
+  </div>
+  <div class="card">
+    <h2 data-i="myPrefs"></h2>
+    <ul class="list" id="myPrefs"></ul>
+  </div>
+</section>
+
+<!-- ============ admin: approvals ============ -->
+<section id="appr" hidden>
+  <div class="card">
+    <h2 data-i="pendTitle"></h2>
+    <p class="note" data-i="pendNote"></p>
+    <ul class="list pend" id="pendList"></ul>
+    <div class="msg" id="apMsg" role="status"></div>
+  </div>
+  <h2 style="font-size:20px;margin-top:4px" data-i="racksTitle"></h2>
+  <p class="note" data-i="racksNote"></p>
+  <div class="racks" id="racks"></div>
+</section>
+
+<!-- ============ admin: leave calendar ============ -->
+<section id="leaves" hidden>
+  <div class="card">
+    <h2 data-i="addLeave"></h2>
+    <form id="aLeaveForm" style="display:flex;flex-direction:column;gap:10px">
+      <div class="f"><label for="aEmp" data-i="empName"></label><select id="aEmp"></select></div>
+      <div class="two">
+        <div class="f"><label for="aFrom" data-i="from"></label><input type="date" id="aFrom"></div>
+        <div class="f"><label for="aTo" data-i="to"></label><input type="date" id="aTo"></div>
+      </div>
+      <button class="btn" data-i="submit"></button>
+    </form>
+    <div class="msg" id="aMsg2" role="status"></div>
+  </div>
+  <div class="mnav"><button class="btn plain sm" id="lPrev"></button><h2 id="lTitle"></h2><button class="btn plain sm" id="lNext"></button></div>
+  <div class="racks" id="lWeeks"></div>
+</section>
+
+<!-- ============ admin: permission stats ============ -->
+<section id="pstats" hidden>
+  <div class="mnav"><button class="btn plain sm" id="yPrev"></button><h2 id="yTitle"></h2><button class="btn plain sm" id="yNext"></button></div>
+  <div class="tiles">
+    <div class="tile"><p data-i="totalCount"></p><b id="tCount"></b></div>
+    <div class="tile"><p data-i="totalHours"></p><b id="tHours"></b></div>
+  </div>
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h2 data-i="rankTitle"></h2><span class="note" data-i="rankNote"></span></div>
+    <div id="rankList"></div>
+  </div>
+  <div class="card">
+    <h2 data-i="excelTitle"></h2>
+    <p class="note" data-i="excelNote"></p>
+    <button class="btn" id="xlsBtn" data-i="excelBtn"></button>
+    <div class="msg" id="xlsMsg" role="status"></div>
+  </div>
+  <div class="card">
+    <h2 data-i="permLog"></h2>
+    <ul class="list" id="permLog"></ul>
+  </div>
+</section>
+
+<!-- ============ admin: roster ============ -->
+<section id="roster" hidden>
+  <div class="mnav"><button class="btn plain sm" id="sPrev"></button><h2 id="sTitle"></h2><button class="btn plain sm" id="sNext"></button></div>
+  <div class="tools">
+    <button class="btn sm" id="gen"></button>
+    <button class="btn sm ghost" id="save" hidden data-i="saveSched"></button>
+    <button class="btn sm ghost" id="pdf" hidden data-i="pdf"></button>
+  </div>
+  <p class="note" id="sNote"></p>
+  <div class="card" id="sPrefs" hidden></div>
+  <div style="display:flex;flex-direction:column;gap:12px" id="sWeeks"></div>
+</section>
+
+<!-- ============ admin: administration ============ -->
+<section id="admin" hidden>
+  <div class="cols">
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <div class="card"><h2 data-i="winTitle"></h2><p class="note" data-i="winNote"></p><div id="wins"></div></div>
+      <div class="card">
+        <h2 data-i="notifTitle"></h2>
+        <p class="note" data-i="notifNote"></p>
+        <div class="f"><label for="osApp">OneSignal App ID</label><input id="osApp" dir="ltr" autocomplete="off"></div>
+        <div class="f"><label for="osKey">OneSignal REST API Key</label><input id="osKey" dir="ltr" type="password" autocomplete="off"></div>
+        <div class="f"><label for="siteUrl" data-i="siteUrl"></label><input id="siteUrl" dir="ltr" placeholder="https://username.github.io"></div>
+        <div class="tools"><button class="btn sm" id="saveNotif" data-i="saveSettings"></button><button class="btn sm ghost" id="testNotif" data-i="testNotif"></button></div>
+      </div>
+      <div class="card">
+        <h2 data-i="accTitle"></h2><p class="note" data-i="accNote"></p>
+        <div class="tools"><button class="btn sm ghost" id="copyAcc" data-i="copyList"></button></div>
+        <textarea id="accText" readonly hidden style="min-height:160px"></textarea>
+        <div class="scroll"><table id="accs"></table></div>
+      </div>
+      <div class="card">
+        <h2 data-i="namesTitle"></h2><p class="note" data-i="namesNote"></p>
+        <textarea id="names" style="min-height:220px;line-height:1.8"></textarea>
+        <button class="btn sm" id="saveNames" data-i="saveNames"></button>
+      </div>
+      <div class="card">
+        <h2 data-i="settings"></h2>
+        <div class="two">
+          <div class="f"><label for="maxWeek" data-i="maxWeek"></label><input type="number" id="maxWeek" min="1" max="21"></div>
+          <div class="f"><label for="cutoff" data-i="cutoff"></label><input type="number" id="cutoff" min="1" max="31"></div>
+        </div>
+        <div class="f"><label for="deconMode" data-i="deconMode"></label><select id="deconMode"><option value="auto" data-i="deconAuto"></option><option value="3" data-i="decon3"></option><option value="2" data-i="decon2"></option></select></div>
+        <div class="f"><label for="thresh" data-i="thresh"></label><input type="number" id="thresh" min="1" max="10"></div>
+        <div class="f"><label for="store" data-i="storeEmp"></label><select id="store"></select></div>
+        <button class="btn sm" id="saveCfg" data-i="saveSettings"></button>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <div class="card"><h2 data-i="fairTitle"></h2><p class="note" data-i="fairNote"></p><div class="scroll"><table id="fair"></table></div></div>
+      <div class="card"><h2 data-i="prefsAdmin"></h2><div class="scroll"><table id="allPrefs"></table></div></div>
+      <div class="card"><h2 data-i="allLeaves"></h2><div class="scroll"><table id="allReq"></table></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ account (both) ============ -->
+<section id="account" hidden>
+  <div class="card">
+    <h2 data-i="notifCard"></h2>
+    <div class="pstate"><span class="dot" id="pDot"></span><span id="pState"></span></div>
+    <div id="pHelp"></div>
+    <div class="f"><label for="email" data-i="emailLbl"></label><input id="email" type="email" dir="ltr" autocomplete="email" inputmode="email"></div>
+    <button class="btn sm" id="saveEmail" data-i="saveEmail"></button>
+    <div class="msg" id="eMsg" role="status"></div>
+  </div>
+  <form class="card" id="pwForm">
+    <h2 data-i="pwTitle"></h2>
+    <div class="who" id="accMe"></div>
+    <div class="f"><label for="oldPw" data-i="oldPw"></label><input id="oldPw" type="password" autocomplete="current-password" dir="ltr"></div>
+    <div class="f"><label for="newPw" data-i="newPw"></label><input id="newPw" type="password" autocomplete="new-password" dir="ltr"></div>
+    <div class="f"><label for="newPw2" data-i="newPw2"></label><input id="newPw2" type="password" autocomplete="new-password" dir="ltr"></div>
+    <button class="btn" data-i="savePw"></button>
+    <div class="msg" id="aMsg" role="status"></div>
+  </form>
+  <button type="button" class="btn plain" id="logout" data-i="logout"></button>
+</section>
+</main>
+
+<!-- ============ notification gate (employees) ============ -->
+<div class="gate" id="gate" hidden role="dialog" aria-modal="true" aria-labelledby="gTitle">
+  <div class="card">
+    <h2 id="gTitle" data-i="gateTitle"></h2>
+    <p class="note" data-i="gateNote"></p>
+    <div id="gHelp"></div>
+    <div class="f"><label for="gEmail" data-i="emailLbl"></label><input id="gEmail" type="email" dir="ltr" autocomplete="email" inputmode="email"></div>
+    <button class="btn" id="gSave" data-i="saveEmail"></button>
+    <div class="msg" id="gMsg" role="status"></div>
+  </div>
+</div>
+
+<script>
+{
+const T={
+ title:['شعبة التعقيم','Sterilization Section'],
+ subEmp:['بوابة طلبات الموظفين','Staff Request Portal'],subAdmin:['إدارة الشعبة','Section Management'],
+ tLeave:['إجازة','Leave'],tPerm:['استئذان','Permission'],tPrefs:['الجدول','Roster'],tAcct:['حسابي','Account'],
+ tAppr:['الموافقات','Approvals'],tLeaves:['الإجازات','Leave'],tPstats:['الاستئذان','Permissions'],tRoster:['الجدول','Roster'],tAdmin:['الإدارة','Admin'],
+ loading:['جارٍ التحميل…','Loading…'],noApi:['لم يُضبط رابط الخادم بعد في ملف config.js.','The server link has not been set in config.js yet.'],
+ offline:['تعذّر الاتصال بالخادم. يُرجى التحقق من الاتصال ثم المحاولة مجدداً.','Could not reach the server. Please check your connection and try again.'],
+ tempBanner:['تستخدم حالياً كلمة مرور مؤقتة، يُرجى تغييرها من صفحة «حسابي».','You are using a temporary password. Please change it from “Account”.'],
+ pendBanner:['يوجد {0} طلب إجازة بانتظار مراجعتك.','{0} leave request(s) awaiting your review.'],
+ loginTitle:['تسجيل الدخول','Sign in'],loginNote:['يُرجى إدخال اسم المستخدم وكلمة المرور المسلَّمة من مشرفة الشعبة.','Please enter the username and password provided by the section supervisor.'],
+ user:['اسم المستخدم','Username'],pass:['كلمة المرور','Password'],signIn:['دخول','Sign in'],
+ reqTitle:['طلب إجازة','Leave request'],from:['تاريخ البداية','Start date'],to:['تاريخ النهاية','End date'],submit:['إرسال الطلب','Submit request'],
+ myLeaves:['إجازاتي','My leave'],myLeavesNote:['يمكن إلغاء الحجز خلال فترة استقبال الطلبات.','You can cancel a booking while requests are open.'],
+ noBookings:['لا توجد حجوزات.','No bookings.'],cancelBooking:['إلغاء','Cancel'],confirmCancel:['تأكيد الإلغاء','Confirm'],
+ stCancelled:['ملغاة','Cancelled'],stPending:['قيد المراجعة','Under review'],stRejected:['مرفوضة','Rejected'],stActive:['مؤكدة','Confirmed'],stByEmp:['ألغاها الموظف','Cancelled by employee'],
+ leaveOk:['تم تسجيل الإجازة من {0} إلى {1}.','Leave recorded from {0} to {1}.'],
+ leavePending:['الأسبوع المطلوب مكتمل العدد، وقد أُحيل طلبك إلى المشرفة للمراجعة، وسيصلك إشعار بالقرار.','The requested week is full, so your request was referred to the supervisor. You will be notified of the decision.'],
+ cancelled:['تم الإلغاء.','Cancelled.'],
+ permTitle:['طلب استئذان','Permission request'],date:['التاريخ','Date'],outTime:['وقت الخروج','Time out'],duration:['مدة الاستئذان','Duration'],
+ reason:['السبب','Reason'],myPerms:['استئذاناتي','My permissions'],noPerms:['لا توجد استئذانات مسجلة.','No permissions recorded.'],
+ permUsed:['المستخدم في {0}: {1} من 8 ساعات','Used in {0}: {1} of 8 hours'],permLeft:['المتبقي: {0}','Remaining: {0}'],
+ REASON:['يُرجى ذكر سبب الاستئذان.','Please state the reason for the permission.'],
+ PERM_LIMIT:['لا يمكن تقديم الطلب لنفاد ساعات الاستئذان المسموحة لهذا الشهر (8 ساعات).','This request cannot be submitted because the monthly permission allowance (8 hours) has been used up.'],
+ permOk:['تم تسجيل الاستئذان بنجاح.','Permission recorded successfully.'],PAST:['لا يمكن إلغاء استئذان بتاريخ سابق.','A past permission cannot be cancelled.'],
+ prefsTitle:['طلب بخصوص الشفت المسائي','Afternoon shift request'],
+ prefsNote:['حدّد الأسبوع المرغوب للشفت المسائي أو الأسبوع الذي يتعذّر فيه ذلك، وتُراعى الطلبات قدر الإمكان.','Choose the week you would like the afternoon shift, or a week you cannot do it. Requests are considered where possible.'],
+ month:['الشهر','Month'],want:['أرغب في المسائي','I would like it'],cant:['يتعذّر عليّ المسائي','I am unavailable'],
+ week:['الأسبوع','Week'],week2:['أسبوع إضافي (اختياري)','Additional week (optional)'],none:['— بدون —','— None —'],noteOpt:['ملاحظة (اختياري)','Note (optional)'],
+ myPrefs:['طلباتي للجدول','My roster requests'],noReqs:['لا توجد طلبات.','No requests.'],del:['حذف','Delete'],
+ weekN:['الأسبوع {0}: {1}','Week {0}: {1}'],wantsPm:['يرغب في المسائي','Prefers afternoon'],cantPm:['يتعذّر عليه المسائي','Unavailable for afternoon'],orWeek:['أو','or'],
+ prefSent:['تم إرسال الطلب إلى مشرفة الشعبة.','Your request has been sent to the supervisor.'],
+ closedLeave:['استقبال طلبات الإجازة مغلق حالياً، ويُفتح مجدداً في بداية الشهر القادم.','Leave requests are closed and will reopen at the start of next month.'],
+ closedPrefs:['استقبال طلبات الجدول مغلق حالياً، ويُفتح مجدداً في بداية الشهر القادم.','Roster requests are closed and will reopen at the start of next month.'],
+ pendTitle:['طلبات بانتظار الموافقة','Requests awaiting approval'],pendNote:['طلبات إجازة في أسابيع مكتملة العدد.','Leave requests for weeks that are already full.'],
+ noPend:['لا توجد طلبات معلّقة.','No pending requests.'],approve:['قبول','Approve'],reject:['رفض','Reject'],
+ decided1:['تم قبول الطلب وإشعار الموظف.','Approved; the employee has been notified.'],decided0:['تم رفض الطلب وإشعار الموظف.','Rejected; the employee has been notified.'],
+ racksTitle:['الإجازات في الأسابيع القادمة','Leave in the coming weeks'],racksNote:['الأسبوع الوردي مكتمل، والأيقونة المنقّطة طلب بانتظار الموافقة.','Pink weeks are full; dotted icons are pending requests.'],
+ vacant:['شاغر','Vacant'],full:['مكتمل','Full'],ofN:['{0} من {1}','{0} of {1}'],
+ addLeave:['تسجيل إجازة لموظف','Record leave for an employee'],empName:['اسم الموظف','Employee'],chooseEmp:['— اختر الموظف —','— Select —'],leavesOf:['إجازات {0}','Leave — {0}'],
+ prev:['السابق','Previous'],next:['التالي','Next'],
+ totalCount:['مرات الاستئذان','Permissions'],totalHours:['مجموع الساعات','Total hours'],rankTitle:['ترتيب الموظفين','Staff ranking'],rankNote:['من الأعلى إلى الأقل','Highest to lowest'],
+ top:['الأعلى','Highest'],low:['الأقل','Lowest'],times:['{0} مرة','{0}×'],
+ excelTitle:['سجل الاستئذان (Excel)','Permission log (Excel)'],excelNote:['يجمع كل الاستئذانات خلال السنة مع الإحصائية في ملف واحد.','All permissions for the year plus the ranking, in one file.'],
+ excelBtn:['تجهيز ملف Excel','Prepare Excel file'],excelReady:['الملف جاهز:','File ready:'],download:['تنزيل Excel','Download Excel'],openSheet:['فتح في Google Sheets','Open in Google Sheets'],
+ working:['جارٍ التجهيز…','Preparing…'],permLog:['آخر الاستئذانات','Latest permissions'],
+ schedOf:['جدول {0}','Roster — {0}'],gen:['توليد الجدول','Generate'],regen:['إعادة التوليد','Regenerate'],saveSched:['اعتماد وحفظ','Approve & save'],pdf:['تصدير PDF','Export PDF'],
+ prefsMonth:['طلبات الموظفين لهذا الشهر','Staff requests this month'],prefsMonthNote:['(تُراعى عند التوليد، والوردي لم يتحقق)','(pink = not met)'],
+ draft:['مسودة غير معتمدة','Unapproved draft'],deconCount:['عدد Decontamination هذا الشهر: {0}. للتبديل اضغطي اسمين في الأسبوع نفسه.','Decontamination this month: {0}. Tap two names in a week to swap.'],
+ noSched:['لم يُعدّ جدول لهذا الشهر بعد.','No roster for this month yet.'],shifts:['الصباحي والمسائي','Morning & afternoon'],pmSub:['أيام الأسبوع + السبت','Weekdays + Saturday'],
+ compOff:['تعويض: {0}','Off: {0}'],sun:['الأحد','Sun'],thu:['الخميس','Thu'],onLeave:['إجازة','On leave'],nobody:['لا يوجد','None'],
+ lateLeave:['الأسماء الوردية سُجّلت لها إجازة بعد إعداد الجدول.','Names in pink had leave approved after the roster was prepared.'],
+ addNamesFirst:['يُرجى إضافة أسماء الموظفين أولاً.','Please add staff names first.'],saveFail:['تعذّر الحفظ.','Could not save.'],
+ pdfWorking:['جارٍ إعداد PDF…','Preparing PDF…'],pdfDone:['حُفظ الملف في مجلد «CSSD Rosters» في Google Drive.','Saved to the “CSSD Rosters” folder in Google Drive.'],openPdf:['فتح الملف','Open file'],
+ pdfFail:['تعذّر تصدير الملف.','Could not export the file.'],
+ winTitle:['فترة استقبال الطلبات','Request window'],winNote:['تُفتح تلقائياً من أول الشهر حتى آخر يوم محدد في الإعدادات.','Opens automatically from the 1st until the cut-off day in Settings.'],
+ winLeave:['طلبات الإجازة','Leave requests'],winPrefs:['طلبات الجدول','Roster requests'],open:['مفتوحة','Open'],closed:['مغلقة','Closed'],
+ manual:['(يدوي)','(manual)'],auto:['(تلقائي)','(automatic)'],doOpen:['فتح','Open'],doClose:['إغلاق','Close'],doAuto:['تلقائي','Auto'],
+ notifTitle:['إعدادات الإشعارات','Notification settings'],notifNote:['بيانات OneSignal ورابط الموقع، وتُستخدم لإرسال الإشعارات.','OneSignal details and the site link, used to send notifications.'],
+ siteUrl:['رابط الموقع','Site link'],testNotif:['إرسال إشعار تجريبي','Send a test'],keySaved:['(المفتاح محفوظ، اتركيه فارغاً لإبقائه)','(key saved — leave blank to keep it)'],testSent:['تم إرسال إشعار تجريبي إليك.','A test notification has been sent to you.'],
+ accTitle:['حسابات الموظفين','Staff accounts'],accNote:['تظهر كلمة المرور المؤقتة إلى أن يغيّرها الموظف.','Temporary passwords show until the employee changes them.'],
+ copyList:['نسخ القائمة','Copy list'],copied:['تم النسخ ✓','Copied ✓'],copyManual:['انسخي من المربع','Copy from the box'],
+ thName:['الاسم','Name'],thUser:['المستخدم','Username'],thTemp:['كلمة المرور','Password'],thNotif:['التنبيه','Alerts'],changedByEmp:['غيّرها الموظف','Changed'],
+ reset:['إعادة تعيين','Reset'],confirm:['تأكيد','Confirm'],viaPush:['إشعار','Push'],viaEmail:['بريد','Email'],viaNone:['غير مفعّل','None'],
+ namesTitle:['أسماء الموظفين','Staff names'],namesNote:['اسم في كل سطر. الاسم الجديد يُنشأ له حساب تلقائياً.','One name per line. New names get an account automatically.'],
+ saveNames:['حفظ الأسماء','Save names'],saved:['تم الحفظ ✓','Saved ✓'],settings:['الإعدادات','Settings'],saveSettings:['حفظ','Save'],
+ maxWeek:['حد الإجازات أسبوعياً','Weekly leave limit'],cutoff:['آخر يوم للطلبات','Request cut-off day'],
+ deconMode:['عدد Decontamination','Decontamination staffing'],deconAuto:['تلقائي (3، أو 2 عند كثرة الإجازات)','Automatic (3, or 2 when leave is high)'],decon3:['3 دائماً','Always 3'],decon2:['2 دائماً','Always 2'],
+ thresh:['يصبح شخصين إذا بلغ متوسط الإجازات الأسبوعي','Drop to 2 when average weekly leave reaches'],storeEmp:['موظف الـ Store','Store employee'],
+ fairTitle:['سجل العدالة','Fairness record'],fairNote:['من جميع الجداول المعتمدة.','From all approved rosters.'],pmShort:['مسائي','PM'],
+ prefsAdmin:['طلبات الشفت المسائي','Afternoon requests'],thReq:['الطلب','Request'],thNote:['ملاحظة','Note'],
+ allLeaves:['جميع طلبات الإجازة','All leave requests'],thFrom:['من','From'],thTo:['إلى','To'],thStatus:['الحالة','Status'],
+ notifCard:['الإشعارات','Notifications'],pushOn:['الإشعارات مفعّلة على هذا الجهاز','Notifications are on for this device'],
+ pushOff:['الإشعارات غير مفعّلة على هذا الجهاز','Notifications are off on this device'],enablePush:['تفعيل الإشعارات','Turn on notifications'],
+ iosInstall:['لتفعيل الإشعارات على الآيفون أو الآيباد:','To turn on notifications on iPhone or iPad:'],
+ iosStep1:['اضغط زر المشاركة في Safari.','Tap the Share button in Safari.'],iosStep2:['اختر «إضافة إلى الشاشة الرئيسية».','Choose “Add to Home Screen”.'],
+ iosStep3:['افتح البوابة من الأيقونة الجديدة وسجّل الدخول، ثم فعّل الإشعارات.','Open the portal from the new icon, sign in, then turn on notifications.'],
+ noSupport:['هذا الجهاز لا يدعم إشعارات المواقع، لذا يلزم إدخال البريد الإلكتروني لتصلك التنبيهات.','This device does not support web notifications, so an email address is required for alerts.'],
+ denied:['الإشعارات مرفوضة في إعدادات الجهاز. يمكنك السماح بها من الإعدادات، أو إدخال بريدك الإلكتروني.','Notifications are blocked in device settings. Allow them in settings, or enter your email.'],
+ emailLbl:['البريد الإلكتروني','Email'],saveEmail:['حفظ البريد','Save email'],emailSaved:['تم حفظ البريد الإلكتروني.','Email saved.'],
+ EMAIL:['يُرجى إدخال بريد إلكتروني صحيح.','Please enter a valid email address.'],
+ gateTitle:['تفعيل التنبيهات','Turn on alerts'],gateNote:['لتصلك نتائج طلباتك، يلزم تفعيل الإشعارات على هذا الجهاز أو إدخال بريدك الإلكتروني.','To receive the outcome of your requests, turn on notifications on this device or enter your email address.'],
+ pwTitle:['تغيير كلمة المرور','Change password'],oldPw:['كلمة المرور الحالية','Current password'],newPw:['كلمة المرور الجديدة (6 أحرف على الأقل)','New password (at least 6 characters)'],
+ newPw2:['تأكيد كلمة المرور الجديدة','Confirm new password'],savePw:['حفظ كلمة المرور','Save password'],logout:['تسجيل الخروج','Sign out'],
+ acctAdmin:['الحساب: المشرفة (admin)','Account: Supervisor (admin)'],acctEmp:['الموظف: {0}','Employee: {0}'],
+ pwMismatch:['كلمتا المرور غير متطابقتين.','The passwords do not match.'],pwDone:['تم تغيير كلمة المرور بنجاح.','Password changed.'],
+ sessionEnd:['انتهت الجلسة، يُرجى تسجيل الدخول مجدداً.','Your session has ended. Please sign in again.'],
+ BAD:['اسم المستخدم أو كلمة المرور غير صحيحة.','Incorrect username or password.'],LOCKED:['تم إيقاف المحاولات مؤقتاً، يُرجى المحاولة بعد 15 دقيقة.','Too many attempts. Try again in 15 minutes.'],
+ MISSING:['يُرجى تعبئة جميع الحقول.','Please complete all fields.'],RANGE:['تاريخ النهاية يسبق تاريخ البداية.','The end date is before the start date.'],
+ NOWORK:['الفترة المختارة لا تتضمن أيام دوام.','The period contains no working days.'],OVERLAP:['توجد إجازة مسجلة تتداخل مع هذه الفترة.','Leave already overlaps this period.'],
+ DUP_WEEK:['يوجد طلب مسجل لهذا الأسبوع.','A request already exists for this week.'],DUP_WANT:['سبق تحديد أسبوع مرغوب لهذا الشهر.','You already chose a preferred week this month.'],
+ SHORT:['يجب ألا تقل كلمة المرور عن 6 أحرف.','Password must be at least 6 characters.'],WRONG:['كلمة المرور الحالية غير صحيحة.','Current password is incorrect.'],
+ NOSCHED:['يُرجى اعتماد الجدول أولاً.','Please approve the roster first.'],ERR:['تعذّر تنفيذ الطلب، يُرجى المحاولة مرة أخرى.','The request could not be completed. Please try again.']
+};
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const ls={get:k=>{try{return localStorage.getItem(k)}catch{return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch{}},del:k=>{try{localStorage.removeItem(k)}catch{}}};
+let lang=ls.get('cssd_lang')==='en'?'en':'ar';
+const t=(k,...a)=>{let s=(T[k]||[k,k])[lang==='en'?1:0];a.forEach((v,i)=>s=s.replace('{'+i+'}',v));return s};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const key=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const parse=s=>{const[y,m,d]=String(s).split('-').map(Number);return new Date(y,m-1,d)};
+const addD=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
+const wkStart=d=>addD(d,-d.getDay());
+const loc=()=>lang==='en'?'en-GB':'ar-SA-u-ca-gregory-nu-latn';
+const fmt=d=>d.toLocaleDateString(loc(),{day:'numeric',month:'short'});
+const mTitle=d=>d.toLocaleDateString(loc(),{month:'long',year:'numeric'});
+const mKey=d=>d.getFullYear()+'-'+pad(d.getMonth()+1);
+const range=w=>fmt(parse(w))+' – '+fmt(addD(parse(w),4));
+const durLabel=m=>{const h=Math.floor(m/60),r=m%60;if(lang==='en')return[h?h+' h':'',r?r+' min':''].filter(Boolean).join(' ');
+  const hp=['','ساعة','ساعتان','3 ساعات'][h],rp=r===0?'':(r===30&&h?'نصف':r+' دقيقة');return hp&&rp?hp+' و'+rp:hp||rp};
+const hm=m=>{const h=Math.floor(m/60),r=m%60;return lang==='en'?(h?h+'h ':'')+(r||!h?r+'m':''):(h?h+' س ':'')+(r||!h?r+' د':'')};
+const ICON='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4.4" r="2.7"/><path d="M8.7 8.6h6.6c.9 0 1.6.7 1.6 1.6v5.4h-2v7.8h-2.3v-6.6h-1.2v6.6H9.1v-7.8h-2v-5.4c0-.9.7-1.6 1.6-1.6z"/></svg>';
+const today=new Date();
+
+let token=ls.get('cssd_token'),role=null,ext=null,E=null,A=null,draft=null,sel=null,tab=null,ptype='want';
+let lm=new Date(today.getFullYear(),today.getMonth(),1),sm=new Date(today.getFullYear(),today.getMonth(),1),yr=today.getFullYear();
+const API=/^https:\/\//.test(window.CSSD_API||'')?window.CSSD_API.trim():'';
+
+function say(txt,c,el){const m=$(el);m.textContent=txt;m.className='msg '+c}
+const errText=(e,k)=>e==='CLOSED'?t(k==='prefs'?'closedPrefs':'closedLeave'):(T[e]?t(e):t('ERR'));
+async function api(fn,...args){
+  const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({fn,args})});
+  const j=await r.json();
+  if(!j.ok){if(String(j.err).includes('SESSION'))endSession(t('sessionEnd'));throw new Error(j.err)}
+  return j.data}
+const call=(fn,...a)=>api(fn,...a).catch(e=>({error:String(e.message).includes('SESSION')?'SESSION':'ERR'}));
+async function busy(btn,fn){btn.disabled=true;try{return await fn()}finally{btn.disabled=false}}
+const flash=(b,txt)=>{const o=b.textContent;b.textContent=txt;setTimeout(()=>b.textContent=o,1600)};
+
+/* ---------- push notifications (OneSignal) ---------- */
+const ua=navigator.userAgent,isIOS=/iPad|iPhone|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const iosVer=(()=>{const m=ua.match(/OS (\d+)_(\d+)/);return m?+m[1]+(+m[2])/100:(isIOS?17:0)})();
+const standalone=!!(navigator.standalone||matchMedia('(display-mode: standalone)').matches);
+let OS=null;const push={checked:false,supported:false,on:false,denied:false};
+function initPush(appId){
+  if(!appId){push.checked=true;return}
+  OneSignalDeferred.push(async O=>{
+    try{await O.init({appId});OS=O;O.Notifications.addEventListener('permissionChange',()=>refreshPush());O.User.PushSubscription.addEventListener('change',()=>refreshPush())}catch(e){}
+    refreshPush()});
+  setTimeout(()=>{if(!push.checked){push.checked=true;render()}},7000)}
+async function refreshPush(){
+  if(OS){try{push.supported=OS.Notifications.isPushSupported();push.on=!!(push.supported&&OS.Notifications.permission&&OS.User.PushSubscription.optedIn)}catch(e){}}
+  push.denied=typeof Notification!=='undefined'&&Notification.permission==='denied';
+  push.checked=true;await syncPush();render()}
+async function syncPush(){
+  if(!token||!role)return;
+  if(OS&&ext){try{if(OS.User.externalId!==ext)await OS.login(ext)}catch(e){}}
+  if(!push.checked||!OS)return;
+  const want=push.on?'on':'off',cur=role==='admin'?A?.notify?.adminPush:E?.push;
+  if(cur!==want){const r=await call('setNotify',token,{push:want});if(!r.error){if(role==='admin'&&A)A.notify.adminPush=want;else if(E)E.push=want}}}
+async function enablePush(){if(!OS)return;try{await OS.Notifications.requestPermission()}catch(e){}try{await OS.User.PushSubscription.optIn()}catch(e){}refreshPush()}
+function pushHelp(){
+  if(push.on)return'';
+  if(isIOS&&!standalone&&iosVer>=16.4)return `<p style="margin:0;font-weight:600">${t('iosInstall')}</p><ol class="steps"><li>${t('iosStep1')}</li><li>${t('iosStep2')}</li><li>${t('iosStep3')}</li></ol>`;
+  if(push.supported&&push.denied)return `<p class="note">${t('denied')}</p>`;
+  if(push.supported)return `<button type="button" class="btn ghost" data-enable>${t('enablePush')}</button>`;
+  return `<p class="note">${t('noSupport')}</p>`}
+
+/* ---------- language ---------- */
+function applyLang(){
+  document.documentElement.lang=lang;document.documentElement.dir=lang==='en'?'ltr':'rtl';
+  for(const el of $$('[data-i]'))el.textContent=t(el.dataset.i);
+  $('#langBtn').textContent=lang==='en'?'العربية':'English';
+  const pv=lang==='en'?'←':'→',nx=lang==='en'?'→':'←';
+  for(const id of ['#lPrev','#sPrev','#yPrev']){$(id).textContent=pv;$(id).setAttribute('aria-label',t('prev'))}
+  for(const id of ['#lNext','#sNext','#yNext']){$(id).textContent=nx;$(id).setAttribute('aria-label',t('next'))}
+  $('#names').setAttribute('aria-label',t('namesTitle'));
+  $('#pMonth').innerHTML='';$('#pDur').innerHTML='';
+  if(role)show()}
+$('#langBtn').addEventListener('click',()=>{lang=lang==='en'?'ar':'en';ls.set('cssd_lang',lang);applyLang();if(!role)show()});
+
+/* ---------- session ---------- */
+function endSession(note){if(OS){try{OS.logout()}catch(e){}}token=null;role=null;ext=null;E=null;A=null;ls.del('cssd_token');show();if(note)say(note,'bad','#lMsg')}
+async function load(){
+  if(!API){$('#status').textContent=t('noApi');return}
+  if(!token)return show();
+  try{const w=await api('whoami',token);role=w.role;ext=w.ext;if(role==='admin')A=await api('adminData',token);else E=await api('empData',token);show();syncPush()}
+  catch(e){if(String(e.message).includes('SESSION'))return;if(e instanceof TypeError)$('#status').textContent=t('offline');else endSession()}}
+$('#loginForm').addEventListener('submit',e=>{e.preventDefault();busy($('#loginForm button'),async()=>{
+  const r=await call('login',$('#lUser').value,$('#lPass').value);
+  if(r.error)return say(errText(r.error),'bad','#lMsg');
+  token=r.token;ls.set('cssd_token',token);$('#lPass').value='';$('#lMsg').className='msg';tab=null;await load()})});
+$('#logout').addEventListener('click',()=>{call('logout',token);endSession()});
+$('#pwForm').addEventListener('submit',e=>{e.preventDefault();
+  if($('#newPw').value!==$('#newPw2').value)return say(t('pwMismatch'),'bad','#aMsg');
+  busy($('#pwForm button'),async()=>{const r=await call('changePassword',token,$('#oldPw').value,$('#newPw').value);
+    if(r.error)return say(errText(r.error),'bad','#aMsg');
+    for(const id of ['#oldPw','#newPw','#newPw2'])$(id).value='';say(t('pwDone'),'ok','#aMsg');await load()})});
+
+/* ---------- tabs ---------- */
+const TABS={emp:[['leave','tLeave'],['perm','tPerm'],['prefs','tPrefs'],['account','tAcct']],admin:[['appr','tAppr'],['leaves','tLeaves'],['pstats','tPstats'],['roster','tRoster'],['admin','tAdmin'],['account','tAcct']]};
+const pendingList=()=>(A?.leaves||[]).filter(l=>l.status==='pending');
+function show(){
+  const ok=role?TABS[role].map(x=>x[0]):['login'];if(!ok.includes(tab))tab=ok[0];
+  document.body.classList.toggle('admin',role==='admin');
+  for(const s of $$('main section'))s.hidden=s.id!==tab;
+  $('#tabsBar').hidden=!role;
+  if(role){const np=role==='admin'?pendingList().length:0;
+    $('#tabs').innerHTML=TABS[role].map(([id,k])=>`<button type="button" data-tab="${id}" class="${tab===id?'on':''}">${t(k)}${id==='appr'&&np?`<span class="badge">${np}</span>`:''}</button>`).join('')}
+  $('#status').textContent='';$('#sub').textContent=t(role==='admin'?'subAdmin':'subEmp');
+  const np=role==='admin'?pendingList().length:0,temp=role==='admin'?A?.adminTemp:E?.mustChange,lines=[];
+  if(temp)lines.push(t('tempBanner'));if(np)lines.push(t('pendBanner',np));
+  $('#banner').hidden=!lines.length;$('#banner').textContent=lines.join(' ');
+  $('#accMe').textContent=role==='admin'?t('acctAdmin'):E?t('acctEmp',E.name):'';
+  if(role)render();else $('#gate').hidden=true}
+$('#tabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(b){tab=b.dataset.tab;show();scrollTo({top:0})}});
+
+/* ---------- helpers ---------- */
+const emps=()=>(A?.employees||[]).filter(e=>e.active);
+const name=id=>(A?.employees||[]).find(e=>e.id===id)?.name||'—';
+const isLive=l=>!l.status||l.status==='active';
+function workWeeks(from,to){const out=new Set();let d=parse(from);const e=parse(to);for(let i=0;d<=e&&i<400;i++,d=addD(d,1))if(d.getDay()<=4)out.add(key(wkStart(d)));return[...out]}
+function weekMap(filter=isLive){const m={};for(const l of (A?.leaves||[]).filter(filter))for(const w of workWeeks(l.from,l.to))(m[w]??=new Set()).add(l.empId);return m}
+function monthWeeks(d){const out=[];let x=new Date(d.getFullYear(),d.getMonth(),1);while(x.getDay())x=addD(x,1);while(x.getMonth()===d.getMonth()){out.push(key(x));x=addD(x,7)}return out}
+const prefText=p=>t(p.type==='want'?'wantsPm':'cantPm')+' · '+range(p.week)+(p.week2?' '+t('orWeek')+' '+range(p.week2):'');
+const statusTag=s=>s==='cancelled'?`<span class="tag mut">${t('stCancelled')}</span>`:s==='pending'?`<span class="tag wait">${t('stPending')}</span>`:s==='rejected'?`<span class="tag bad">${t('stRejected')}</span>`:`<span class="tag">${t('stActive')}</span>`;
+function rack(w,wm,pm,max){const ids=[...(wm[w]||[])],waits=[...(pm[w]||[])],n=ids.length;
+  const rows=ids.map(id=>`<li class="p on">${ICON}<span>${esc(name(id))}</span></li>`);
+  for(let j=n;j<max;j++)rows.push(`<li class="p">${ICON}<span>${t('vacant')}</span></li>`);
+  waits.forEach(id=>rows.push(`<li class="p wt">${ICON}<span>${esc(name(id))} · ${t('stPending')}</span></li>`));
+  return `<div class="rack ${n>=max?'full':''}"><h4>${esc(range(w))}<small>${n>=max?t('full'):t('ofN',n,max)}</small></h4><ul class="people">${rows.join('')}</ul></div>`}
+
+function render(){
+  if(role==='emp'){renderLeave();renderPerm();renderPrefs();renderGate()}
+  else{renderAppr();renderLeaves();renderPstats();renderSchedule();renderAdmin()}
+  renderAccount()}
+
+/* ---------- employee: leave ---------- */
+$('#reqForm').addEventListener('submit',e=>{e.preventDefault();busy($('#reqForm button'),async()=>{
+  const from=$('#from').value,to=$('#to').value,r=await call('submitLeave',token,from,to,'');
+  if(r.error)return say(errText(r.error,'leave'),'bad','#msg');
+  if(r.pending)say(t('leavePending'),'wait','#msg');else say(t('leaveOk',fmt(parse(from)),fmt(parse(to))),'ok','#msg');
+  $('#from').value='';$('#to').value='';await load()})});
+function renderLeave(){const open=E.leaveOpen;
+  $('#reqClosed').hidden=open;$('#reqClosed').textContent=t('closedLeave');$('#reqForm').hidden=!open;
+  const mine=E.leaves.slice().sort((a,b)=>a.from<b.from?1:-1);
+  $('#mine').innerHTML=mine.length?mine.map(x=>{const can=open&&(isLive(x)||x.status==='pending');
+    return `<li><span><b style="font-weight:600">${esc(fmt(parse(x.from)))} – ${esc(fmt(parse(x.to)))}</b> ${statusTag(x.status)}</span>${can?`<button class="lnk" data-cancel="${esc(x.id)}">${t('cancelBooking')}</button>`:''}</li>`}).join(''):`<li class="note">${t('noBookings')}</li>`}
+
+/* ---------- employee: permission ---------- */
+function fillDur(){const s=$('#pDur');if(s.options.length)return;const v=s.dataset.v||'60';
+  s.innerHTML=Array.from({length:12},(_,i)=>(i+1)*15).map(m=>`<option value="${m}">${esc(durLabel(m))}</option>`).join('');s.value=v}
+$('#pDur').addEventListener('change',e=>e.target.dataset.v=e.target.value);
+$('#pDate').addEventListener('change',()=>renderPerm());
+function renderPerm(){fillDur();if(!$('#pDate').value)$('#pDate').value=E.today||key(today);
+  const mo=$('#pDate').value.slice(0,7),max=E.permMax||480,used=E.perms.filter(p=>String(p.date).slice(0,7)===mo).reduce((a,p)=>a+p.minutes,0);
+  $('#permMeter').classList.toggle('full',used>=max);$('#permMeter').firstElementChild.style.width=Math.min(100,used/max*100)+'%';
+  $('#permUsed').textContent=t('permUsed',mTitle(parse(mo+'-01')),hm(used));$('#permLeft').textContent=t('permLeft',hm(Math.max(0,max-used)));
+  const list=E.perms.slice().sort((a,b)=>(a.date+a.time<b.date+b.time?1:-1)),td=key(today);
+  $('#myPerms').innerHTML=list.length?list.map(p=>`<li><span><b style="font-weight:600">${esc(fmt(parse(p.date)))} · ${esc(p.time)} · ${esc(durLabel(p.minutes))}</b><small>${esc(p.reason)}</small></span>${p.date>=td?`<button class="lnk" data-pcancel="${esc(p.id)}">${t('cancelBooking')}</button>`:''}</li>`).join(''):`<li class="note">${t('noPerms')}</li>`}
+$('#permForm').addEventListener('submit',e=>{e.preventDefault();
+  const reason=$('#pReason').value.trim();if(!reason){say(t('REASON'),'bad','#permMsg');$('#pReason').focus();return}
+  busy($('#permForm button'),async()=>{
+    const r=await call('submitPerm',token,$('#pDate').value,$('#pTime').value,+$('#pDur').value,reason);
+    if(r.error)return say(errText(r.error),'bad','#permMsg');
+    $('#pReason').value='';say(t('permOk'),'ok','#permMsg');await load()})});
+
+/* ---------- employee: roster preferences ---------- */
+function fillPrefMonths(){const s=$('#pMonth');if(s.options.length)return;
+  s.innerHTML=[0,1,2].map(i=>{const d=new Date(today.getFullYear(),today.getMonth()+i,1);return `<option value="${mKey(d)}">${esc(mTitle(d))}</option>`}).join('');fillPrefWeeks()}
+function fillPrefWeeks(){const[y,m]=$('#pMonth').value.split('-').map(Number);
+  const opts=monthWeeks(new Date(y,m-1,1)).map((w,i)=>`<option value="${w}">${esc(t('weekN',i+1,range(w)))}</option>`).join('');
+  $('#pWeek').innerHTML=opts;$('#pWeek2').innerHTML=`<option value="">${t('none')}</option>`+opts}
+$('#pMonth').addEventListener('change',fillPrefWeeks);
+$('#prefForm').addEventListener('click',e=>{const b=e.target.closest('[data-ptype]');if(!b)return;ptype=b.dataset.ptype;for(const x of $$('[data-ptype]'))x.classList.toggle('on',x===b)});
+$('#prefForm').addEventListener('submit',e=>{e.preventDefault();busy($('#prefForm button[type=submit],#prefForm .btn'),async()=>{
+  const w2=$('#pWeek2').value===$('#pWeek').value?'':$('#pWeek2').value;
+  const r=await call('submitPref',token,$('#pMonth').value,$('#pWeek').value,ptype,$('#pNote').value.trim(),w2);
+  if(r.error)return say(errText(r.error,'prefs'),'bad','#pMsg');
+  $('#pNote').value='';$('#pWeek2').value='';say(t('prefSent'),'ok','#pMsg');await load()})});
+function renderPrefs(){fillPrefMonths();const open=E.prefsOpen;
+  $('#prefClosed').hidden=open;$('#prefClosed').textContent=t('closedPrefs');$('#prefForm').hidden=!open;
+  const mine=E.prefs.slice().sort((a,b)=>a.week<b.week?-1:1);
+  $('#myPrefs').innerHTML=mine.length?mine.map(p=>`<li><span>${esc(prefText(p))}${p.note?`<small>${esc(p.note)}</small>`:''}</span>${open?`<button class="lnk" data-pdel="${esc(p.id)}">${t('del')}</button>`:''}</li>`).join(''):`<li class="note">${t('noReqs')}</li>`}
+
+/* ---------- employee: notification gate ---------- */
+function renderGate(){
+  const need=push.checked&&!push.on&&!E.email;
+  $('#gate').hidden=!need;if(!need)return;
+  $('#gHelp').innerHTML=pushHelp()}
+$('#gSave').addEventListener('click',()=>busy($('#gSave'),async()=>{
+  const v=$('#gEmail').value.trim(),r=await call('setNotify',token,{email:v});
+  if(r.error)return say(errText(r.error),'bad','#gMsg');E.email=v;render()}));
+
+/* ---------- account (both roles) ---------- */
+function renderAccount(){
+  $('#pDot').classList.toggle('on',push.on);$('#pState').textContent=t(push.on?'pushOn':'pushOff');
+  $('#pHelp').innerHTML=pushHelp();
+  const em=role==='admin'?A?.notify?.adminEmail:E?.email;if(document.activeElement!==$('#email'))$('#email').value=em||''}
+$('#saveEmail').addEventListener('click',()=>busy($('#saveEmail'),async()=>{
+  const v=$('#email').value.trim(),r=await call('setNotify',token,{email:v});
+  if(r.error)return say(errText(r.error),'bad','#eMsg');
+  if(role==='admin')A.notify.adminEmail=v;else E.email=v;say(t('emailSaved'),'ok','#eMsg')}));
+
+/* ---------- admin: approvals ---------- */
+function renderAppr(){const pl=pendingList().sort((a,b)=>a.from<b.from?-1:1);
+  $('#pendList').innerHTML=pl.length?pl.map(l=>`<li><span><b>${esc(name(l.empId))}</b><small>${esc(fmt(parse(l.from)))} – ${esc(fmt(parse(l.to)))}</small></span><span class="acts"><button class="btn sm" data-dec="${esc(l.id)}" data-v="1">${t('approve')}</button><button class="btn sm plain" data-dec="${esc(l.id)}" data-v="0">${t('reject')}</button></span></li>`).join(''):`<li class="note">${t('noPend')}</li>`;
+  const wm=weekMap(),pm=weekMap(l=>l.status==='pending'),max=+A.settings.maxWeek||5,s0=wkStart(today);
+  $('#racks').innerHTML=Array.from({length:10},(_,i)=>rack(key(addD(s0,i*7)),wm,pm,max)).join('')}
+
+/* ---------- admin: leave calendar ---------- */
+function renderLeaves(){const s=$('#aEmp'),v=s.value;s.innerHTML=`<option value="">${t('chooseEmp')}</option>`+emps().map(e=>`<option value="${esc(e.id)}">${esc(e.name)}</option>`).join('');s.value=v;
+  $('#lTitle').textContent=t('leavesOf',mTitle(lm));const wm=weekMap(),pm=weekMap(l=>l.status==='pending'),max=+A.settings.maxWeek||5;
+  $('#lWeeks').innerHTML=monthWeeks(lm).map(w=>rack(w,wm,pm,max)).join('')}
+$('#aLeaveForm').addEventListener('submit',e=>{e.preventDefault();busy($('#aLeaveForm button'),async()=>{
+  const from=$('#aFrom').value,to=$('#aTo').value,r=await call('submitLeave',token,from,to,$('#aEmp').value);
+  if(r.error)return say(errText(r.error,'leave'),'bad','#aMsg2');
+  say(t('leaveOk',fmt(parse(from)),fmt(parse(to))),'ok','#aMsg2');$('#aFrom').value='';$('#aTo').value='';await load()})});
+$('#lPrev').onclick=()=>{lm=new Date(lm.getFullYear(),lm.getMonth()-1,1);renderLeaves()};
+$('#lNext').onclick=()=>{lm=new Date(lm.getFullYear(),lm.getMonth()+1,1);renderLeaves()};
+
+/* ---------- admin: permission statistics ---------- */
+function renderPstats(){$('#yTitle').textContent=String(yr);
+  const ps=A.perms.filter(p=>String(p.date).slice(0,4)===String(yr)),agg={};
+  emps().forEach(e=>agg[e.id]={id:e.id,c:0,m:0});ps.forEach(p=>{const a=agg[p.empId]??={id:p.empId,c:0,m:0};a.c++;a.m+=p.minutes});
+  const rk=Object.values(agg).sort((a,b)=>b.c-a.c||b.m-a.m),max=Math.max(1,...rk.map(a=>a.c));
+  $('#tCount').textContent=ps.length;$('#tHours').textContent=hm(ps.reduce((a,p)=>a+p.minutes,0));
+  $('#rankList').innerHTML=rk.map((a,i)=>{const tag=rk.length>1&&i===0&&a.c?`<span class="tag bad">${t('top')}</span>`:rk.length>1&&i===rk.length-1?`<span class="tag">${t('low')}</span>`:'';
+    return `<div class="rank"><div class="top"><span><span class="num">${i+1}</span><b>${esc(name(a.id))}</b>${tag}</span><span>${esc(t('times',a.c))} · ${esc(hm(a.m))}</span></div><div class="bar"><div style="width:${a.c/max*100}%;${i===0&&a.c?'background:var(--pink)':''}"></div></div></div>`}).join('');
+  const recent=ps.slice().sort((a,b)=>(a.date+a.time<b.date+b.time?1:-1)).slice(0,30);
+  $('#permLog').innerHTML=recent.length?recent.map(p=>`<li><span><b style="font-weight:600">${esc(name(p.empId))}</b> · ${esc(fmt(parse(p.date)))} · ${esc(p.time)} · ${esc(durLabel(p.minutes))}<small>${esc(p.reason)}</small></span><button class="lnk" data-pdelA="${esc(p.id)}">${t('del')}</button></li>`).join(''):`<li class="note">${t('noPerms')}</li>`}
+$('#yPrev').onclick=()=>{yr--;renderPstats()};$('#yNext').onclick=()=>{yr++;renderPstats()};
+$('#xlsBtn').addEventListener('click',()=>busy($('#xlsBtn'),async()=>{say(t('working'),'wait','#xlsMsg');
+  const r=await call('adminPermExport',token,yr);if(r.error)return say(errText(r.error),'bad','#xlsMsg');
+  const m=$('#xlsMsg');m.className='msg ok';m.innerHTML=`${t('excelReady')} <a href="${esc(r.url)}" target="_blank" rel="noopener">${t('download')}</a> · <a href="${esc(r.sheetUrl)}" target="_blank" rel="noopener">${t('openSheet')}</a>`}));
+
+/* ---------- admin: roster ---------- */
+function tally(exclude){const c={};const g=id=>c[id]??={d:0,i:0,s:0,p:0,sun:0,thu:0};
+  for(const[m,sc]of Object.entries(A.schedules||{})){if(m===exclude)continue;for(const w of sc.weeks||[]){
+    (w.d||[]).forEach(x=>g(x).d++);(w.i||[]).forEach(x=>g(x).i++);(w.s||[]).forEach(x=>g(x).s++);
+    (w.p||[]).forEach((x,j)=>{g(x).p++;const o=(w.off||[])[j];if(o)g(x)[o]++})}}
+  return g}
+function generate(){const st=A.settings;
+  const mk=mKey(sm),wks=monthWeeks(sm),wm=weekMap(),g=tally(mk),stId=emps().some(e=>e.id===st.storeEmp)?st.storeEmp:'',ids=emps().map(e=>e.id).filter(id=>id!==stId),r=()=>Math.random()*0.01;
+  const want1={},want2={},cant={};
+  for(const p of A.prefs.filter(p=>p.month===mk)){if(p.type==='want'){(want1[p.empId]??=new Set()).add(p.week);if(p.week2)(want2[p.empId]??=new Set()).add(p.week2)}
+    else{(cant[p.empId]??=new Set()).add(p.week);if(p.week2)cant[p.empId].add(p.week2)}}
+  const avg=wks.reduce((a,w)=>a+((wm[w]?.size)||0),0)/(wks.length||1);
+  const dn=st.deconMode==='auto'?(avg>=(+st.thresh||4)?2:3):+st.deconMode;
+  const pmDone=new Set(),last={};
+  const pick=(pool,n,sc)=>pool.map(id=>[id,sc(id)+r()]).sort((a,b)=>a[1]-b[1]).slice(0,n).map(x=>x[0]);
+  const weeks=wks.map(w=>{
+    const stOff=!!stId&&!!wm[w]?.has(stId),stA=stId&&!stOff?[stId]:[];
+    const lv=ids.filter(id=>wm[w]?.has(id)).concat(stOff?[stId]:[]);let av=ids.filter(id=>!lv.includes(id));
+    let pool=av.filter(id=>!pmDone.has(id)&&!cant[id]?.has(w));if(pool.length<4)pool=av.filter(id=>!cant[id]?.has(w));if(pool.length<4)pool=av;
+    const pmScore=id=>g(id).p+(want1[id]?.has(w)?-100:want2[id]?.has(w)?-60:(want1[id]||want2[id])?50:0)+(cant[id]?.has(w)?500:0);
+    const p=pick(pool,4,pmScore).map(id=>[id,g(id).sun-g(id).thu+r()]).sort((a,b)=>a[1]-b[1]).map(x=>x[0]);
+    const off=p.map((_,j)=>j<2?'sun':'thu');
+    p.forEach((id,j)=>{pmDone.add(id);g(id).p++;g(id)[off[j]]++;last[id]='p'});
+    av=av.filter(id=>!p.includes(id));
+    const sc=f=>id=>g(id)[f]+(last[id]===f?.5:0);
+    const s=pick(av,1,sc('s'));av=av.filter(id=>!s.includes(id));
+    const d=pick(av,dn,sc('d'));const i=av.filter(id=>!d.includes(id));
+    s.forEach(id=>{g(id).s++;last[id]='s'});d.forEach(id=>{g(id).d++;last[id]='d'});i.forEach(id=>{g(id).i++;last[id]='i'});
+    return{start:w,d,i,s,st:stA,p,off,lv}});
+  draft={m:mk,dn,weeks};sel=null;renderSchedule()}
+function chip(id,wi,f,k,warn,extra){const on=sel&&sel.w===wi&&sel.f===f&&sel.k===k;
+  return `<button class="chip ${warn?'warn':''} ${on?'sel':''}" data-w="${wi}" data-f="${f}" data-k="${k}">${esc(name(id))}${extra?`<em>${esc(extra)}</em>`:''}</button>`}
+function renderSchedule(){const mk=mKey(sm);$('#sTitle').textContent=t('schedOf',mTitle(sm));
+  const data=draft&&draft.m===mk?draft:A.schedules[mk],isDraft=!!(draft&&draft.m===mk);
+  $('#save').hidden=!isDraft;$('#pdf').hidden=!(data&&!isDraft);$('#gen').textContent=t(data?'regen':'gen');
+  const wm=weekMap(),pr=A.prefs.filter(p=>p.month===mk).sort((a,b)=>a.week<b.week?-1:1);
+  $('#sPrefs').hidden=!pr.length;
+  $('#sPrefs').innerHTML=`<b>${t('prefsMonth')}</b><span class="note">${t('prefsMonthNote')}</span><div class="chips">`+pr.map(p=>{
+    const inPm=wk=>!!wk&&!!data?.weeks?.find(w=>w.start===wk)?.p?.includes(p.empId);const met=data?(p.type==='want'?(inPm(p.week)||inPm(p.week2)):!(inPm(p.week)||inPm(p.week2))):null;
+    return `<span class="chip ${met===false?'warn':''}">${esc(name(p.empId))}<em>${esc(prefText(p))}</em></span>`}).join('')+'</div>';
+  if(!$('#sNote').dataset.keep)$('#sNote').innerHTML=!data?'':(isDraft?`<span class="tag wait">${t('draft')}</span> `:'')+esc(t('deconCount',+data.dn||3));
+  if(!data){$('#sWeeks').innerHTML=`<div class="empty">${t('noSched')}</div>`;return}
+  $('#sWeeks').innerHTML=data.weeks.map((w,wi)=>{const lvNow=wm[w.start]||new Set();
+    const row=(f,label)=>`<div class="area"><b>${label}</b><div class="chips">${(w[f]||[]).map((id,k)=>chip(id,wi,f,k,lvNow.has(id))).join('')||'<span class="note">—</span>'}</div></div>`;
+    return `<div class="wk"><header>${esc(t('weekN',wi+1,range(w.start)))}<span>${t('shifts')}</span></header><div class="body">
+      ${row('d','Decontamination')}${row('i','IAP area')}${row('s','Sterile area')}${row('st','Store')}
+      <div class="area pm"><b>Afternoon<small>${t('pmSub')}</small></b><div class="chips">${(w.p||[]).map((id,k)=>chip(id,wi,'p',k,lvNow.has(id),t('compOff',t(w.off[k]==='sun'?'sun':'thu')))).join('')}</div></div>
+      <div class="area"><b>${t('onLeave')}</b><div class="chips">${(w.lv||[]).map(id=>`<span class="chip">${esc(name(id))}</span>`).join('')||`<span class="note">${t('nobody')}</span>`}</div></div>
+    </div></div>`}).join('')+(data.weeks.some(w=>[...(w.d||[]),...(w.i||[]),...(w.s||[]),...(w.st||[]),...(w.p||[])].some(id=>wm[w.start]?.has(id)))?`<p class="note">${t('lateLeave')}</p>`:'')}
+$('#sWeeks').addEventListener('click',e=>{const b=e.target.closest('button.chip[data-w]');if(!b)return;
+  const tg={w:+b.dataset.w,f:b.dataset.f,k:+b.dataset.k};
+  if(!sel||sel.w!==tg.w){sel=tg;return renderSchedule()}
+  if(sel.f===tg.f&&sel.k===tg.k){sel=null;return renderSchedule()}
+  const mk=mKey(sm);if(!(draft&&draft.m===mk))draft={...JSON.parse(JSON.stringify(A.schedules[mk])),m:mk};
+  const W=draft.weeks[tg.w],a=W[sel.f][sel.k];W[sel.f][sel.k]=W[tg.f][tg.k];W[tg.f][tg.k]=a;sel=null;renderSchedule()});
+$('#gen').addEventListener('click',()=>{if(!emps().length)return($('#sNote').textContent=t('addNamesFirst'));generate()});
+$('#save').addEventListener('click',()=>busy($('#save'),async()=>{const{m,...body}=draft;const r=await call('adminSaveSchedule',token,m,body);
+  if(r.error){$('#sNote').textContent=t('saveFail');return}A=r;draft=null;render()}));
+$('#pdf').addEventListener('click',()=>busy($('#pdf'),async()=>{const n=$('#sNote');n.dataset.keep='1';n.textContent=t('pdfWorking');
+  const r=await call('adminExportPdf',token,mKey(sm));
+  n.innerHTML=r.error?esc(errText(r.error)):esc(t('pdfDone'))+` <a target="_blank" rel="noopener" href="${esc(r.url)}">${t('openPdf')}</a>`;setTimeout(()=>delete n.dataset.keep,100)}));
+$('#sPrev').onclick=()=>{sm=new Date(sm.getFullYear(),sm.getMonth()-1,1);sel=null;renderSchedule()};
+$('#sNext').onclick=()=>{sm=new Date(sm.getFullYear(),sm.getMonth()+1,1);sel=null;renderSchedule()};
+
+/* ---------- admin: administration ---------- */
+function renderAdmin(){const st=A.settings,nt=A.notify||{};
+  if(document.activeElement!==$('#names'))$('#names').value=emps().map(e=>e.name).join('\n');
+  $('#store').innerHTML=`<option value="">${t('none')}</option>`+emps().map(e=>`<option value="${esc(e.id)}">${esc(e.name)}</option>`).join('');$('#store').value=st.storeEmp||'';
+  $('#maxWeek').value=st.maxWeek;$('#cutoff').value=st.cutoff;$('#deconMode').value=st.deconMode;$('#thresh').value=st.thresh;
+  if(document.activeElement!==$('#osApp'))$('#osApp').value=nt.appId||'';if(document.activeElement!==$('#siteUrl'))$('#siteUrl').value=nt.siteUrl||'';
+  $('#osKey').placeholder=nt.hasKey?t('keySaved'):'';
+  $('#wins').innerHTML=[['leave','winLeave'],['prefs','winPrefs']].map(([k,l])=>{const o=A.windows[k];
+    return `<div class="win"><span>${t(l)}: <span class="${o.open?'st-on':'st-off'}">${t(o.open?'open':'closed')}</span> <small class="note">${t(o.manual?'manual':'auto')}</small></span><span class="tools"><button class="btn sm plain" data-win="${k}" data-v="1">${t('doOpen')}</button><button class="btn sm plain" data-win="${k}" data-v="0">${t('doClose')}</button>${o.manual?`<button class="btn sm plain" data-win="${k}" data-v="auto">${t('doAuto')}</button>`:''}</span></div>`}).join('');
+  $('#accs').innerHTML=`<tr><th>${t('thName')}</th><th>${t('thUser')}</th><th>${t('thTemp')}</th><th>${t('thNotif')}</th><th></th></tr>`+emps().map(e=>
+    `<tr><td>${esc(e.name)}</td><td dir="ltr">${esc(e.username)}</td><td dir="ltr">${e.temp?esc(e.temp):`<span class="note">${t('changedByEmp')}</span>`}</td><td>${e.push==='on'?`<span class="tag">${t('viaPush')}</span>`:e.email?`<span class="tag wait">${t('viaEmail')}</span>`:`<span class="tag mut">${t('viaNone')}</span>`}</td><td><button class="lnk" data-reset="${esc(e.id)}">${t('reset')}</button></td></tr>`).join('');
+  const g=tally('');
+  $('#fair').innerHTML=`<tr><th>${t('thName')}</th><th class="n">Decon</th><th class="n">IAP</th><th class="n">Sterile</th><th class="n">${t('pmShort')}</th><th class="n">${t('sun')}</th><th class="n">${t('thu')}</th></tr>`+
+    emps().filter(e=>e.id!==st.storeEmp).map(e=>{const c=g(e.id);return `<tr><td>${esc(e.name)}</td><td class="n">${c.d}</td><td class="n">${c.i}</td><td class="n">${c.s}</td><td class="n">${c.p}</td><td class="n">${c.sun}</td><td class="n">${c.thu}</td></tr>`}).join('');
+  const pr=A.prefs.slice().sort((a,b)=>a.week<b.week?-1:1);
+  $('#allPrefs').innerHTML=pr.length?`<tr><th>${t('thName')}</th><th>${t('thReq')}</th><th>${t('thNote')}</th><th></th></tr>`+pr.map(p=>`<tr><td>${esc(name(p.empId))}</td><td>${esc(prefText(p))}</td><td>${esc(p.note||'')}</td><td><button class="lnk" data-pdelA2="${esc(p.id)}">${t('del')}</button></td></tr>`).join(''):`<tr><td class="note">${t('noReqs')}</td></tr>`;
+  const all=A.leaves.slice().sort((a,b)=>a.from<b.from?-1:1);
+  $('#allReq').innerHTML=all.length?`<tr><th>${t('thName')}</th><th>${t('thFrom')}</th><th>${t('thTo')}</th><th>${t('thStatus')}</th><th></th></tr>`+all.map(x=>`<tr><td>${esc(name(x.empId))}</td><td>${esc(fmt(parse(x.from)))}</td><td>${esc(fmt(parse(x.to)))}</td><td>${x.status==='cancelled'?`<span class="tag mut">${t('stByEmp')}</span>`:statusTag(x.status)}</td><td><button class="lnk" data-del="${esc(x.id)}">${t('del')}</button></td></tr>`).join(''):`<tr><td class="note">${t('noReqs')}</td></tr>`}
+async function adminCall(btn,fn,...a){const r=await call(fn,token,...a);if(r.error){if(btn)flash(btn,t('saveFail'));return false}A=r;show();if(btn)flash(btn,t('saved'));return true}
+$('#saveNames').addEventListener('click',()=>busy($('#saveNames'),()=>adminCall($('#saveNames'),'adminSaveEmployees',$('#names').value.split('\n'))));
+$('#saveCfg').addEventListener('click',()=>busy($('#saveCfg'),()=>adminCall($('#saveCfg'),'adminSaveSettings',{maxWeek:$('#maxWeek').value,cutoff:$('#cutoff').value,deconMode:$('#deconMode').value,thresh:$('#thresh').value,storeEmp:$('#store').value})));
+$('#saveNotif').addEventListener('click',()=>busy($('#saveNotif'),async()=>{const ok=await adminCall($('#saveNotif'),'adminSaveNotifyConfig',{appId:$('#osApp').value,key:$('#osKey').value,siteUrl:$('#siteUrl').value});if(ok){$('#osKey').value='';if(A.notify.appId&&!OS)initPush(A.notify.appId)}}));
+$('#testNotif').addEventListener('click',()=>busy($('#testNotif'),async()=>{if(await adminCall(null,'adminSaveNotifyConfig',{test:true}))flash($('#testNotif'),t('testSent'))}));
+$('#copyAcc').addEventListener('click',async()=>{const txt=emps().map(e=>`${e.name}\n${t('user')}: ${e.username}\n${t('pass')}: ${e.temp||'—'}`).join('\n\n');
+  const ta=$('#accText');ta.value=txt;ta.hidden=false;ta.select();
+  try{await navigator.clipboard.writeText(txt);flash($('#copyAcc'),t('copied'))}catch{flash($('#copyAcc'),t('copyManual'))}});
+
+/* ---------- shared click handling ---------- */
+document.addEventListener('click',async e=>{
+  if(e.target.closest('[data-enable]'))return enablePush();
+  const c=e.target.closest('[data-cancel]');
+  if(c){if(!c.dataset.armed){c.dataset.armed='1';c.textContent=t('confirmCancel');return}
+    c.disabled=true;const r=await call('cancelLeave',token,c.dataset.cancel);say(r.error?errText(r.error,'leave'):t('cancelled'),r.error?'bad':'ok','#msg');return load()}
+  const pc=e.target.closest('[data-pcancel]');
+  if(pc){if(!pc.dataset.armed){pc.dataset.armed='1';pc.textContent=t('confirmCancel');return}
+    pc.disabled=true;const r=await call('cancelPerm',token,pc.dataset.pcancel);say(r.error?errText(r.error):t('cancelled'),r.error?'bad':'ok','#permMsg');return load()}
+  const dc=e.target.closest('[data-dec]');if(dc){dc.disabled=true;const ok=await adminCall(null,'adminDecideLeave',dc.dataset.dec,dc.dataset.v==='1');if(ok)say(t(dc.dataset.v==='1'?'decided1':'decided0'),'ok','#apMsg');return}
+  const rs=e.target.closest('[data-reset]');if(rs){if(!rs.dataset.armed){rs.dataset.armed='1';rs.textContent=t('confirm');return}rs.disabled=true;return adminCall(null,'adminResetPassword',rs.dataset.reset)}
+  const w=e.target.closest('[data-win]');if(w){w.disabled=true;return adminCall(null,'adminSetWindow',w.dataset.win,w.dataset.v)}
+  const d=e.target.closest('[data-del]');if(d){if(!d.dataset.armed){d.dataset.armed='1';d.textContent=t('confirm');return}d.disabled=true;return adminCall(null,'adminDeleteLeave',d.dataset.del)}
+  const pa=e.target.closest('[data-pdelA]');if(pa){if(!pa.dataset.armed){pa.dataset.armed='1';pa.textContent=t('confirm');return}pa.disabled=true;return adminCall(null,'adminDeletePerm',pa.dataset.pdela)}
+  const pa2=e.target.closest('[data-pdelA2]');if(pa2){pa2.disabled=true;return adminCall(null,'deletePref',pa2.dataset.pdela2)}
+  const p=e.target.closest('[data-pdel]');if(p){p.disabled=true;await call('deletePref',token,p.dataset.pdel);return load()}});
+
+/* ---------- start ---------- */
+applyLang();
+if(!API){$('#status').textContent=t('noApi')}
+else{$('#status').textContent=t('loading');
+  call('pubConfig').then(c=>{if(c&&c.onesignalAppId)initPush(c.onesignalAppId);else push.checked=true;if(role)render()});
+  load()}
+}
+</script>
+</body>
+</html>
