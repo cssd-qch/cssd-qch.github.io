@@ -3,19 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>شعبة التعقيم</title>
+<title>SteriShift | QCH</title>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#f4f1fb">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="التعقيم">
+<meta name="apple-mobile-web-app-title" content="SteriShift">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
-<script src="config.js"></script>
+<script src="config.js?v=3"></script>
 <script>window.OneSignalDeferred=window.OneSignalDeferred||[];</script>
-<script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
+<script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer onerror="window.__osFail=1"></script>
 <style>
 :root{color-scheme:light;--bg:#f4f1fb;--card:#fff;--ink:#2a2240;--mut:#6a6385;--line:#ece8f6;--acc:#6d4aff;--accs:#efeaff;--pink:#c8336b;--pinks:#ffe9f1;--amb:#8f5100;--ambs:#fff1dd;--field:#faf8ff;--fieldb:#e4def4}
 *{box-sizing:border-box;min-width:0}
@@ -376,8 +376,8 @@ td.n,th.n{text-align:center;font-variant-numeric:tabular-nums}
 <script>
 {
 const T={
- title:['شعبة التعقيم','Sterilization Section'],
- subEmp:['بوابة طلبات الموظفين','Staff Request Portal'],subAdmin:['إدارة الشعبة','Section Management'],
+ title:['SteriShift | QCH','SteriShift | QCH'],
+ subEmp:['شعبة التعقيم · بوابة الموظفين','CSSD · Staff Portal'],subAdmin:['شعبة التعقيم · الإدارة','CSSD · Management'],
  tLeave:['إجازة','Leave'],tPerm:['استئذان','Permission'],tPrefs:['الجدول','Roster'],tAcct:['حسابي','Account'],
  tAppr:['الموافقات','Approvals'],tLeaves:['الإجازات','Leave'],tPstats:['الاستئذان','Permissions'],tRoster:['الجدول','Roster'],tAdmin:['الإدارة','Admin'],
  loading:['جارٍ التحميل…','Loading…'],noApi:['لم يُضبط رابط الخادم بعد في ملف config.js.','The server link has not been set in config.js yet.'],
@@ -455,6 +455,11 @@ const T={
  denied:['الإشعارات مرفوضة في إعدادات الجهاز. يمكنك السماح بها من الإعدادات، أو إدخال بريدك الإلكتروني.','Notifications are blocked in device settings. Allow them in settings, or enter your email.'],
  emailLbl:['البريد الإلكتروني','Email'],saveEmail:['حفظ البريد','Save email'],emailSaved:['تم حفظ البريد الإلكتروني.','Email saved.'],
  EMAIL:['يُرجى إدخال بريد إلكتروني صحيح.','Please enter a valid email address.'],
+ pushNotSetup:['لم تُفعَّل الإشعارات من إدارة البوابة بعد، لذا يُرجى إدخال البريد الإلكتروني مؤقتاً.','Notifications have not been set up by the administrator yet, so please enter your email for now.'],
+ pushStarting:['جارٍ تشغيل خدمة الإشعارات…','Starting the notification service…'],
+ pushFailed:['تعذّر تشغيل خدمة الإشعارات على هذا الجهاز.','The notification service could not start on this device.'],
+ pushBlocked:['يبدو أن خدمة الإشعارات محجوبة على هذا الجهاز (مثلاً بسبب مانع إعلانات أو VPN).','The notification service appears to be blocked on this device (for example by an ad blocker or VPN).'],
+ retry:['إعادة المحاولة','Try again'],
  gateTitle:['تفعيل التنبيهات','Turn on alerts'],gateNote:['لتصلك نتائج طلباتك، يلزم تفعيل الإشعارات على هذا الجهاز أو إدخال بريدك الإلكتروني.','To receive the outcome of your requests, turn on notifications on this device or enter your email address.'],
  pwTitle:['تغيير كلمة المرور','Change password'],oldPw:['كلمة المرور الحالية','Current password'],newPw:['كلمة المرور الجديدة (6 أحرف على الأقل)','New password (at least 6 characters)'],
  newPw2:['تأكيد كلمة المرور الجديدة','Confirm new password'],savePw:['حفظ كلمة المرور','Save password'],logout:['تسجيل الخروج','Sign out'],
@@ -508,17 +513,19 @@ const flash=(b,txt)=>{const o=b.textContent;b.textContent=txt;setTimeout(()=>b.t
 const ua=navigator.userAgent,isIOS=/iPad|iPhone|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 const iosVer=(()=>{const m=ua.match(/OS (\d+)_(\d+)/);return m?+m[1]+(+m[2])/100:(isIOS?17:0)})();
 const standalone=!!(navigator.standalone||matchMedia('(display-mode: standalone)').matches);
-let OS=null;const push={checked:false,supported:false,on:false,denied:false};
+let OS=null;const push={checked:false,supported:false,on:false,denied:false,cfg:false,err:''};
 function initPush(appId){
+  push.cfg=!!appId;
   if(!appId){push.checked=true;return}
   OneSignalDeferred.push(async O=>{
-    try{await O.init({appId});OS=O;O.Notifications.addEventListener('permissionChange',()=>refreshPush());O.User.PushSubscription.addEventListener('change',()=>refreshPush())}catch(e){}
+    try{await O.init({appId});OS=O;O.Notifications.addEventListener('permissionChange',()=>refreshPush());O.User.PushSubscription.addEventListener('change',()=>refreshPush())}
+    catch(e){push.err=String(e&&e.message||e)}
     refreshPush()});
-  setTimeout(()=>{if(!push.checked){push.checked=true;render()}},7000)}
+  setTimeout(()=>{if(!OS){if(!push.err)push.err=window.__osFail?'blocked':'timeout';push.checked=true;if(role)render()}},20000)}
 async function refreshPush(){
   if(OS){try{push.supported=OS.Notifications.isPushSupported();push.on=!!(push.supported&&OS.Notifications.permission&&OS.User.PushSubscription.optedIn)}catch(e){}}
   push.denied=typeof Notification!=='undefined'&&Notification.permission==='denied';
-  push.checked=true;await syncPush();render()}
+  if(OS||!push.cfg||push.err)push.checked=true;await syncPush();render()}
 async function syncPush(){
   if(!token||!role)return;
   if(OS&&ext){try{if(OS.User.externalId!==ext)await OS.login(ext)}catch(e){}}
@@ -528,7 +535,10 @@ async function syncPush(){
 async function enablePush(){if(!OS)return;try{await OS.Notifications.requestPermission()}catch(e){}try{await OS.User.PushSubscription.optIn()}catch(e){}refreshPush()}
 function pushHelp(){
   if(push.on)return'';
-  if(isIOS&&!standalone&&iosVer>=16.4)return `<p style="margin:0;font-weight:600">${t('iosInstall')}</p><ol class="steps"><li>${t('iosStep1')}</li><li>${t('iosStep2')}</li><li>${t('iosStep3')}</li></ol>`;
+  if(isIOS&&!standalone)return `<p style="margin:0;font-weight:600">${t('iosInstall')}</p><ol class="steps"><li>${t('iosStep1')}</li><li>${t('iosStep2')}</li><li>${t('iosStep3')}</li></ol>`;
+  if(!push.cfg)return `<p class="note">${t('pushNotSetup')}</p>`;
+  if(!OS){if(!push.checked)return `<p class="note">${t('pushStarting')}</p>`;
+    return `<p class="note">${t(push.err==='blocked'?'pushBlocked':'pushFailed')}</p><button type="button" class="btn ghost sm" data-retry>${t('retry')}</button>`+(push.err&&push.err!=='blocked'?`<p class="note" dir="ltr" style="font-size:12px">${esc(push.err)}</p>`:'')}
   if(push.supported&&push.denied)return `<p class="note">${t('denied')}</p>`;
   if(push.supported)return `<button type="button" class="btn ghost" data-enable>${t('enablePush')}</button>`;
   return `<p class="note">${t('noSupport')}</p>`}
@@ -652,7 +662,7 @@ function renderPrefs(){fillPrefMonths();const open=E.prefsOpen;
 
 /* ---------- employee: notification gate ---------- */
 function renderGate(){
-  const need=push.checked&&!push.on&&!E.email;
+  const need=push.checked&&!push.on&&!E.email&&!(push.cfg&&!OS&&!push.err);
   $('#gate').hidden=!need;if(!need)return;
   $('#gHelp').innerHTML=pushHelp()}
 $('#gSave').addEventListener('click',()=>busy($('#gSave'),async()=>{
@@ -795,6 +805,7 @@ $('#copyAcc').addEventListener('click',async()=>{const txt=emps().map(e=>`${e.na
 /* ---------- shared click handling ---------- */
 document.addEventListener('click',async e=>{
   if(e.target.closest('[data-enable]'))return enablePush();
+  if(e.target.closest('[data-retry]'))return location.reload();
   const c=e.target.closest('[data-cancel]');
   if(c){if(!c.dataset.armed){c.dataset.armed='1';c.textContent=t('confirmCancel');return}
     c.disabled=true;const r=await call('cancelLeave',token,c.dataset.cancel);say(r.error?errText(r.error,'leave'):t('cancelled'),r.error?'bad':'ok','#msg');return load()}
