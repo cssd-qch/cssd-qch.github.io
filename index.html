@@ -502,7 +502,7 @@ td.n,th.n{text-align:center;font-variant-numeric:tabular-nums}
 {
 const T={
  pickDate:['اختاري التاريخ','Select date'],
- tHome:['الرئيسية','Home'],annNew:['تنبيه للموظفين','Notice to staff'],annTitleL:['العنوان','Title'],annBodyL:['النص (اختياري)','Message (optional)'],
+ tHome:['الرئيسية','Home'],hNoKey:['تنبيه: إشعارات الجوال لا تعمل لأن App ID أو مفتاح OneSignal غير محفوظ. افتحي «الإدارة» ← إعدادات الإشعارات واحفظيهما.','Phone notifications are off because the OneSignal App ID or key is not saved. Open Admin → Notification settings.'],hNoPush:['تنبيه: جوالك غير مربوط بالإشعارات. من «الإدارة» ← حسابي اضغطي «تفعيل الإشعارات».','Your phone is not linked for notifications. Turn them on in Admin → Account.'],annNew:['تنبيه للموظفين','Notice to staff'],annTitleL:['العنوان','Title'],annBodyL:['النص (اختياري)','Message (optional)'],
  annLevel:['الأهمية','Priority'],annNormal:['عادي','Normal'],annHigh:['مهم','Important'],annTo:['يُرسل إلى','Send to'],annAll:['جميع الموظفين','All staff'],annSome:['موظفين محددين','Selected staff'],
  annUntil:['يظهر حتى تاريخ (اختياري)','Show until (optional)'],annPost:['نشر وإرسال إشعار','Publish & notify'],annOk:['تم نشر التنبيه وإرسال إشعار للموظفين.','Published and staff notified.'],
  annNeed:['يُرجى كتابة العنوان واختيار المستلمين.','Please add a title and choose recipients.'],annRead:['اطّلعت','Got it'],annImportant:['تنبيه مهم','Important notice'],annNotice:['تنبيه','Notice'],
@@ -727,8 +727,10 @@ async function syncPush(){
   if(!token||!role)return;
   if(OS&&ext){try{if(OS.User.externalId!==ext)await OS.login(ext)}catch(e){}}
   if(!push.checked||!OS)return;
-  const want=push.on?'on':'off',cur=role==='admin'?A?.notify?.adminPush:E?.push;
-  if(cur!==want){const r=await call('setNotify',token,{push:want});if(!r.error){if(role==='admin'&&A)A.notify.adminPush=want;else if(E)E.push=want}}}
+  // يُفعَّل فقط ولا يُلغى تلقائياً: جهاز آخر بدون إشعارات (مثل الكمبيوتر) لا يُطفئ إشعارات الجوال
+  if(!push.on)return;
+  const cur=role==='admin'?A?.notify?.adminPush:E?.push;
+  if(cur!=='on'){const r=await call('setNotify',token,{push:'on'});if(!r.error){if(role==='admin'&&A){A.notify.adminPush='on';if(A.health)A.health.push=true}else if(E)E.push='on';show()}}}
 async function enablePush(){if(!OS)return;try{await OS.Notifications.requestPermission()}catch(e){}try{await OS.User.PushSubscription.optIn()}catch(e){}refreshPush()}
 function pushHelp(){
   if(push.on)return'';
@@ -754,11 +756,13 @@ function applyLang(){
 $('#langBtn').addEventListener('click',()=>{lang=lang==='en'?'ar':'en';ls.set('cssd_lang',lang);applyLang();if(!role)show()});
 
 /* ---------- session ---------- */
-function endSession(note){if(OS){try{OS.logout()}catch(e){}}token=null;role=null;ext=null;E=null;A=null;DG=null;ls.del('cssd_token');show();if(note)say(note,'bad','#lMsg')}
+function endSession(note){ls.del('cssd_cache');if(OS){try{OS.logout()}catch(e){}}token=null;role=null;ext=null;E=null;A=null;DG=null;ls.del('cssd_token');show();if(note)say(note,'bad','#lMsg')}
 async function load(){
   if(!API){$('#status').textContent=t('noApi');return}
   if(!token)return show();
-  try{const w=await api('whoami',token);role=w.role;ext=w.ext;DG=w.deleg||null;if(role==='admin')A=await api('adminData',token);else{E=await api('empData',token);A=DG?await api('adminData',token):null}show();syncPush()}
+  if(!role){try{const c=JSON.parse(ls.get('cssd_cache')||'null');if(c&&c.tk===token){role=c.role;ext=c.ext;DG=c.DG;E=c.E;A=c.A;show()}}catch(_){}}
+  try{const w=await api('boot',token);role=w.role;ext=w.ext;DG=w.deleg||null;E=w.E||null;A=w.A||null;show();syncPush();
+    try{ls.set('cssd_cache',JSON.stringify({tk:token,role,ext,DG,E,A}))}catch(_){}}
   catch(e){if(String(e.message).includes('SESSION'))return;if(e instanceof TypeError)$('#status').textContent=t('offline');else endSession()}}
 $('#loginForm').addEventListener('submit',e=>{e.preventDefault();busy($('#loginForm button'),async()=>{
   const r=await call('login',$('#lUser').value,$('#lPass').value);
@@ -773,7 +777,7 @@ $('#pwForm').addEventListener('submit',e=>{e.preventDefault();
 
 /* ---------- tabs ---------- */
 const TABS={emp:[['home','tHome'],['req','tReq'],['report','tReport'],['account','tAcct']],admin:[['appr','tAppr'],['sched','tSched'],['duty','tDuty'],['pstats','tPstats'],['admin','tAdmin']]};
-const GROUPS={req:{seg:[['leave','tLeave'],['perm','tPerm'],['prefs','segPm']]},sched:{seg:[['roster','tRoster'],['leaves','tLeaves']]},admin:{stack:['admin','account']}};
+const GROUPS={req:{seg:[['leave','tLeave'],['perm','tPerm'],['prefs','segPm']]},sched:{seg:[['roster','tRoster'],['leaves','tLeaves']]},admin:{stack:['account','admin']}};
 const segSel={req:'leave',sched:'roster'};
 const segFor=g=>{const s=GROUPS[g].seg;return role==='emp'&&DG&&g==='sched'?s.filter(x=>DG.tabs.includes(x[0])):s};
 const tabsFor=()=>{if(role==='admin')return TABS.admin;if(role!=='emp')return[];if(!DG)return TABS.emp;
@@ -797,7 +801,10 @@ function show(){
   $('#status').textContent='';$('#sub').textContent=t(role==='admin'?'subAdmin':'subEmp');
   const np=role==='admin'?pendingList().length:0,temp=role==='admin'?A?.adminTemp:E?.mustChange,lines=[];
   if(temp)lines.push(t('tempBanner'));if(np)lines.push(t('pendBanner',np));if(DG)lines.push(t('delegBanner',fmt(parse(DG.to))));
+  if(role==='admin'&&A?.health){const H=A.health;if(!H.app||!H.key)lines.push(t('hNoKey'));else if(!H.push)lines.push(t('hNoPush'))}
   $('#banner').hidden=!lines.length;$('#banner').textContent=lines.join(' ');
+  if(role==='admin'&&A?.health&&A.health.app&&A.health.key&&!A.health.push){const b=document.createElement('button');b.type='button';b.className='btn sm';b.style.marginInlineStart='8px';
+    b.textContent=t('enablePush');b.onclick=()=>{if(OS&&push.supported&&!push.denied)enablePush();else{tab='admin';show();setTimeout(()=>document.getElementById('account').scrollIntoView({behavior:'smooth'}),50)}};$('#banner').append(b)}
   $('#accMe').textContent=role==='admin'?t('acctAdmin'):E?t('acctEmp',E.name):'';
   if(role)render();else $('#gate').hidden=true}
 $('#tabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(b){tab=b.dataset.tab;show();scrollTo({top:0})}});
