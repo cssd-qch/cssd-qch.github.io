@@ -5,19 +5,19 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>SteriShift | QCH</title>
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#f4f1fb">
+<meta name="theme-color" content="#F1F5FB">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="SteriShift">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<link rel="apple-touch-icon" href="icon-180.png">
-<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png?v=2">
+<link rel="icon" href="icon-192.png?v=2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script src="config.js?v=4"></script>
 <script>window.OneSignalDeferred=window.OneSignalDeferred||[];</script>
 <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer onerror="window.__osFail=1"></script>
 <style>
-:root{color-scheme:light;--bg:#f4f1fb;--card:#fff;--ink:#2a2240;--mut:#6a6385;--line:#ece8f6;--acc:#6d4aff;--accs:#efeaff;--pink:#c8336b;--pinks:#ffe9f1;--amb:#8f5100;--ambs:#fff1dd;--field:#faf8ff;--fieldb:#e4def4}
+:root{color-scheme:light;--bg:#F1F5FB;--card:#fff;--ink:#0F1B3D;--mut:#5B6785;--line:#E3EAF5;--acc:#2563EB;--accs:#E6EFFE;--pink:#c8336b;--pinks:#ffe9f1;--amb:#8f5100;--ambs:#fff1dd;--field:#F8FAFF;--fieldb:#D9E3F3}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%}
@@ -28,22 +28,24 @@ button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
 body.admin .wrap{max-width:1040px}
 header.top{padding:calc(18px + env(safe-area-inset-top)) 0 4px}
 .toprow{display:flex;justify-content:space-between;align-items:center;gap:12px}
-.toprow p{margin:0;font-size:14px;color:var(--mut)}
-.toprow h1{font-size:26px;margin-top:2px}
+.toprow p{margin:0;font-size:clamp(11px,3.3vw,14px);color:var(--mut);white-space:nowrap}
+.toprow h1{font-size:clamp(19px,5.6vw,26px);margin-top:2px;white-space:nowrap}
 .logo{width:44px;height:44px;border-radius:14px;background:var(--acc);color:#fff;display:flex;align-items:center;justify-content:center;flex:none}
 .logo svg{width:24px;height:24px}
+#refBtn{width:40px;height:40px;border:1px solid var(--fieldb);background:var(--card);border-radius:50%;font-size:20px;font-weight:700;cursor:pointer;color:var(--acc);display:flex;align-items:center;justify-content:center;padding:0}
+#refBtn.spin{animation:sp 0.8s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
 #langBtn{min-height:40px;border:1px solid var(--fieldb);background:var(--card);border-radius:999px;padding:0 14px;font-weight:600;font-size:14px;cursor:pointer}
 .tabs{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0 8px}
 .tabs .row{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
 .tabs .row::-webkit-scrollbar{display:none}
 .tabs button{flex:1 0 auto;min-height:44px;border:0;border-radius:14px;padding:0 10px;font-weight:600;font-size:14px;cursor:pointer;background:transparent;color:var(--mut);white-space:nowrap}
-.tabs button.on{background:var(--card);color:var(--acc);box-shadow:0 2px 10px rgba(80,60,160,.10)}
+.tabs button.on{background:var(--card);color:var(--acc);box-shadow:0 2px 10px rgba(30,58,138,.10)}
 .tabs .badge{display:inline-block;min-width:20px;margin-inline-start:6px;padding:0 6px;border-radius:999px;background:var(--pink);color:#fff;font-size:12px;line-height:20px}
 #status{font-size:14px;color:var(--mut);padding:8px 0}
 .banner{margin:6px 0 10px;padding:12px 14px;border-radius:16px;background:var(--ambs);color:var(--amb);font-size:14px;font-weight:500}
 section{padding:6px 0 48px;display:flex;flex-direction:column;gap:14px}
 .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px;align-items:start}
-.card{background:var(--card);border-radius:22px;padding:18px;box-shadow:0 6px 20px rgba(80,60,160,.07);display:flex;flex-direction:column;gap:10px}
+.card{background:var(--card);border-radius:22px;padding:18px;box-shadow:0 6px 20px rgba(30,58,138,.07);display:flex;flex-direction:column;gap:10px}
 .card h2{font-size:20px}
 .note{margin:0;color:var(--mut);font-size:14px}
 label{font-weight:600;font-size:14px}
@@ -84,13 +86,13 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
 .meter.full>div{background:var(--pink)}
 .left{font-size:14px;font-weight:600;color:var(--acc)}
 .racks{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:12px}
-.rack{background:var(--card);border-radius:18px;padding:14px;box-shadow:0 4px 14px rgba(80,60,160,.06);border:1px solid transparent}
+.rack{background:var(--card);border-radius:18px;padding:14px;box-shadow:0 4px 14px rgba(30,58,138,.06);border:1px solid transparent}
 .rack.full{background:var(--pinks);border-color:#f4bfd2}
 .rack h4{margin:0 0 6px;font-size:14px;display:flex;justify-content:space-between;gap:8px}
 .rack h4 small{color:var(--mut);font-weight:500;white-space:nowrap}
 .people{list-style:none;margin:0;padding:0;display:grid;gap:3px}
 .p{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--mut)}
-.p svg{width:20px;height:20px;flex:none;fill:#d4cde8}
+.p svg{width:20px;height:20px;flex:none;fill:#C7D4EA}
 .p.on{color:var(--ink);font-weight:600}.p.on svg{fill:var(--acc)}
 .rack.full .p.on svg{fill:var(--pink)}
 .p.wt{color:var(--amb)}.p.wt svg{fill:none;stroke:var(--amb);stroke-width:1.2;stroke-dasharray:2 1.5}
@@ -100,7 +102,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
 .mnav h2{flex:1;font-size:20px;text-align:center}
 .mnav .btn{min-width:48px}
 .tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.tile{background:var(--card);border-radius:20px;padding:16px;box-shadow:0 6px 20px rgba(80,60,160,.07)}
+.tile{background:var(--card);border-radius:20px;padding:16px;box-shadow:0 6px 20px rgba(30,58,138,.07)}
 .tile p{margin:0;font-size:13px;color:var(--mut)}
 .tile b{display:block;font-size:clamp(24px,7vw,32px);line-height:1.2;margin-top:2px}
 .rank{display:flex;flex-direction:column;gap:5px;padding:6px 0}
@@ -109,7 +111,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
 .rank .num{color:var(--mut);font-weight:600;min-width:18px}
 .bar{height:8px;border-radius:999px;background:var(--bg)}
 .bar>div{height:100%;border-radius:999px;background:var(--acc)}
-.wk{background:var(--card);border-radius:20px;overflow:hidden;box-shadow:0 6px 20px rgba(80,60,160,.07)}
+.wk{background:var(--card);border-radius:20px;overflow:hidden;box-shadow:0 6px 20px rgba(30,58,138,.07)}
 .wk>header{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:12px 16px;background:var(--accs);font-weight:700}
 .wk>header span{color:var(--mut);font-weight:500}
 .wk .body{padding:6px 16px 12px}
@@ -184,10 +186,10 @@ td.n,th.n{text-align:center;font-variant-numeric:tabular-nums}
 <header class="top"><div class="wrap">
   <div class="toprow">
     <div style="display:flex;align-items:center;gap:12px">
-      <div class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="16" rx="3"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4M8.5 14.5l2.5 2.5 4.5-4.5"/></svg></div>
+      <div class="logo" aria-hidden="true" style="padding:0;overflow:hidden;background:none"><img src="icon-192.png?v=2" alt="" style="width:100%;height:100%;display:block"></div>
       <div><p id="sub"></p><h1 data-i="title"></h1></div>
     </div>
-    <button id="langBtn" type="button">English</button>
+    <span style="display:flex;gap:6px;align-items:center"><button id="refBtn" type="button" hidden aria-label="تحديث">↻</button><button id="langBtn" type="button">English</button></span>
   </div>
 </div></header>
 <nav class="tabs" id="tabsBar" hidden><div class="wrap"><div class="row" id="tabs"></div></div></nav>
@@ -213,6 +215,16 @@ td.n,th.n{text-align:center;font-variant-numeric:tabular-nums}
   <div id="homeTk" style="display:flex;flex-direction:column;gap:14px"></div>
   <div id="cal" style="display:flex;flex-direction:column;gap:12px"></div>
   <div class="card"><h2 data-i="upTitle"></h2><ul class="list" id="upList"></ul></div>
+  <div class="card">
+    <h2 data-i="evTitle"></h2>
+    <p class="note" data-i="evNote"></p>
+    <div class="chipgrid r2" id="evTypes"></div>
+    <div class="f"><label for="evDate" data-i="date"></label><div class="dt"><div class="show" aria-hidden="true"></div><input type="date" id="evDate"></div></div>
+    <div class="f"><label for="evNoteIn" data-i="noteOpt"></label><input id="evNoteIn" maxlength="300"></div>
+    <button class="btn" id="evSend" type="button" data-i="evSend"></button>
+    <div class="msg" id="evMsg" role="status"></div>
+    <ul class="list" id="evMine"></ul>
+  </div>
   <div class="card">
     <h2 data-i="sickTitle"></h2>
     <p class="note" data-i="sickNote"></p>
@@ -295,6 +307,7 @@ td.n,th.n{text-align:center;font-variant-numeric:tabular-nums}
 <!-- ============ admin: approvals ============ -->
 <section id="appr" hidden>
   <div class="card" id="delegCard" hidden></div>
+  <div class="card"><h2 data-i="evAdminT"></h2><ul class="list pend" id="evList"></ul></div>
   <div class="card"><h2 data-i="permPendT"></h2><ul class="list pend" id="permPend"></ul></div>
   <div class="card"><h2 data-i="sickUpT"></h2><ul class="list pend" id="sickUp"></ul></div>
   <div class="card"><h2 data-i="coversT"></h2><p class="note" data-i="coversNote"></p><ul class="list pend" id="coverList"></ul></div>
@@ -474,7 +487,16 @@ td.n,th.n{text-align:center;font-variant-numeric:tabular-nums}
 {
 const T={
  pickDate:['اختاري التاريخ','Select date'],
- tHome:['الرئيسية','Home'],tDuty:['المناوبات','Duty'],
+ tHome:['الرئيسية','Home'],refresh:['تحديث','Refresh'],updated:['تم التحديث ✓','Updated ✓'],
+ evTitle:['إبلاغ المشرفة بظرف خاص','Notify the supervisor'],evNote:['يصل البلاغ للمشرفة فوراً.','Your report reaches the supervisor right away.'],
+ evDeath:['🕊️ وفاة','🕊️ Bereavement'],evBirth:['👶 مولود','👶 New baby'],evMarriage:['💍 زواج','💍 Marriage'],evOther:['⚠️ ظرف طارئ','⚠️ Emergency'],
+ evSend:['إرسال البلاغ','Send'],evPick:['يُرجى اختيار نوع البلاغ.','Please choose a type.'],
+ evOk_death:['أحسن الله عزاءك وغفر لفقيدك. تم إبلاغ المشرفة.','Our condolences. The supervisor has been notified.'],
+ evOk_birth:['مبارك المولود! تم إبلاغ المشرفة.','Congratulations! The supervisor has been notified.'],
+ evOk_marriage:['بارك الله لك! تم إبلاغ المشرفة.','Congratulations! The supervisor has been notified.'],
+ evOk_other:['تم إبلاغ المشرفة، وستتواصل معك عند الحاجة.','The supervisor has been notified.'],
+ evStNew:['أُرسل','Sent'],evStSeen:['اطّلعت المشرفة','Seen'],evStLeave:['سُجّلت إجازة {0}','Leave recorded: {0}'],
+ evAdminT:['بلاغات الموظفين','Staff reports'],evSeen:['اطّلعت','Seen'],evLeave:['إجازة {0} أيام','{0}-day leave'],tDuty:['المناوبات','Duty'],
  myRoster:['جدولي','My roster'],todayL:['اليوم','Today'],tomorrowL:['غداً','Tomorrow'],noSchedDay:['لا يوجد جدول معتمد لهذا اليوم','No approved roster for this day'],
  aPm:['الدوام المسائي','Afternoon shift'],aSat:['مناوبة السبت','Saturday duty'],
  aSick:['إجازة مرضية','Sick leave'],aLv:['إجازة','Leave'],aOff:['أوف','Off'],aComp:['أوف تعويض','Comp. off'],aTk:['تكليف','Holiday duty'],
@@ -730,13 +752,13 @@ const TABS={emp:[['home','tHome'],['leave','tLeave'],['perm','tPerm'],['prefs','
 const DGT={appr:'tAppr',leaves:'tLeaves',roster:'tRoster',duty:'tDuty',pstats:'tPstats'};
 const tabsFor=()=>role==='admin'?TABS.admin:role==='emp'?(DG?TABS.emp.slice(0,4).concat(DG.tabs.map(x=>[x,DGT[x]]),[['account','tAcct']]):TABS.emp):[];
 const pendingList=()=>(A?.leaves||[]).filter(l=>l.status==='pending');
-const apprCount=()=>A?pendingList().length+(A.perms||[]).filter(p=>p.status==='pending').length+(A.sick||[]).filter(s=>s.status==='up').length:0;
+const apprCount=()=>A?(A.events||[]).filter(v=>v.status==='new').length+pendingList().length+(A.perms||[]).filter(p=>p.status==='pending').length+(A.sick||[]).filter(s=>s.status==='up').length:0;
 const isStaff=()=>role==='admin'||!!DG;
 function show(){
   const ok=role?tabsFor().map(x=>x[0]):['login'];if(!ok.includes(tab))tab=ok[0];
   document.body.classList.toggle('admin',role==='admin');
   for(const s of $$('main section'))s.hidden=s.id!==tab;
-  $('#tabsBar').hidden=!role;
+  $('#tabsBar').hidden=!role;$('#refBtn').hidden=!role;$('#refBtn').setAttribute('aria-label',t('refresh'));lastLoad=Date.now();
   if(role){const np=isStaff()&&(role==='admin'||DG.tabs.includes('appr'))?apprCount():0;
     $('#tabs').innerHTML=tabsFor().map(([id,k])=>`<button type="button" data-tab="${id}" class="${tab===id?'on':''}">${t(k)}${id==='appr'&&np?`<span class="badge">${np}</span>`:''}</button>`).join('')}
   $('#status').textContent='';$('#sub').textContent=t(role==='admin'?'subAdmin':'subEmp');
@@ -990,7 +1012,7 @@ const arName=k=>{const n=AR[k][3];return T[n]?t(n):n};
 const dayOf=iso=>{const x=E?.cal?.[iso];if(x&&x.a)return x;const w=parse(iso).getDay();return w>=5?{a:'off',n:''}:{a:'',n:''}};
 const lDay=iso=>parse(iso).toLocaleDateString(loc(),{weekday:'long',day:'numeric',month:'long'});
 const nDaysTxt=n=>n===1?t('oneDay'):n===2?t('twoDays'):t('nDays',n);
-function renderHome(){renderHomeAlerts();renderHomeTk();renderCal();renderUp();renderSickForm()}
+function renderHome(){renderHomeAlerts();renderHomeTk();renderCal();renderUp();renderEvents();renderSickForm()}
 function renderCal(){
   const Y=cm.getFullYear(),M=cm.getMonth(),nd=new Date(Y,M+1,0).getDate(),off=new Date(Y,M,1).getDay(),td=key(today);
   if(!cSel||cSel.slice(0,7)!==mKey(cm))cSel=td.slice(0,7)===mKey(cm)?td:mKey(cm)+'-01';
@@ -1042,7 +1064,7 @@ $('#sSend').addEventListener('click',()=>busy($('#sSend'),async()=>{const r=awai
   if(r.error)return say(errText(r.error),'bad','#sMsg');say(t('sickOk')+(r.subs&&r.subs.length?t('sickSubs',r.subs.join('، ')):''),'ok','#sMsg');await load()}));
 
 /* ================= v4: approvals extras ================= */
-function renderApprX(){const td=key(today);
+function renderApprX(){const td=key(today);renderEvAdmin();
   const pp=(A.perms||[]).filter(p=>p.status==='pending').sort((a,b)=>a.date<b.date?-1:1);
   $('#permPend').innerHTML=pp.length?pp.map(p=>`<li><span><b>${esc(name(p.empId))}</b><small>${esc(fmt(parse(p.date)))} · ${esc(p.time)} · ${esc(durLabel(p.minutes))} · ${esc(p.reason)}</small></span><span class="acts"><button class="btn sm" data-pdec="${esc(p.id)}" data-v="1">${t('approve')}</button><button class="btn sm plain" data-pdec="${esc(p.id)}" data-v="0">${t('reject')}</button></span></li>`).join(''):`<li class="note">${t('noneNow')}</li>`;
   const su=(A.sick||[]).filter(s=>s.status==='up');
@@ -1132,6 +1154,32 @@ document.addEventListener('click',async e=>{
   const sd=e.target.closest('[data-sdec]');if(sd){sd.disabled=true;return adminCall(null,'adminSickDecide',sd.dataset.sdec,sd.dataset.v==='1')}
   const sw=e.target.closest('[data-swap]');if(sw){sw.disabled=true;return adminCall(null,'adminSwapCover',sw.dataset.swap)}});
 
+
+/* ================= v4.1: staff reports ================= */
+const EVT=[['death','evDeath'],['birth','evBirth'],['marriage','evMarriage'],['other','evOther']];let evType='';
+function renderEvents(){if(!$('#evDate').value)$('#evDate').value=key(today);
+  $('#evTypes').innerHTML=EVT.map(([k,l])=>`<button type="button" class="cb ${evType===k?'on':''}" data-evt="${k}">${t(l)}</button>`).join('');
+  const st=v=>v.status==='leave'?t('evStLeave',nDaysTxt(v.leaveDays)):t(v.status==='seen'?'evStSeen':'evStNew');
+  $('#evMine').innerHTML=(E.events||[]).slice(0,5).map(v=>`<li><span>${t(EVT.find(x=>x[0]===v.type)[1])} · ${esc(fmt(parse(v.date)))}</span><span class="tag ${v.status==='new'?'wait':''}">${esc(st(v))}</span></li>`).join('')}
+$('#evTypes').addEventListener('click',e=>{const b=e.target.closest('[data-evt]');if(b){evType=b.dataset.evt;renderEvents()}});
+$('#evSend').addEventListener('click',()=>{if(!evType)return say(t('evPick'),'bad','#evMsg');busy($('#evSend'),async()=>{
+  const ty=evType,r=await call('submitEvent',token,ty,$('#evDate').value,$('#evNoteIn').value);if(r.error)return say(errText(r.error),'bad','#evMsg');
+  evType='';$('#evNoteIn').value='';await load();say(t('evOk_'+ty),'ok','#evMsg')})});
+function renderEvAdmin(){const vs=(A.events||[]).filter(v=>v.status==='new'||v.date>=key(addD(today,-14)));
+  $('#evList').innerHTML=vs.length?vs.map(v=>`<li style="flex-wrap:wrap"><span><b>${t(EVT.find(x=>x[0]===v.type)[1])} · ${esc(name(v.empId))}</b><small>${esc(lDay(v.date))}${v.note?' · '+esc(v.note):''}</small></span>`+
+    (v.status==='leave'?`<span class="tag">${esc(t('evStLeave',nDaysTxt(v.leaveDays)))}</span>`:`<span class="acts">${v.status==='new'?`<button class="btn sm plain" data-evs="${esc(v.id)}">${t('evSeen')}</button>`:''}<button class="btn sm" data-evl="${esc(v.id)}" data-d="3">${t('evLeave',3)}</button><button class="btn sm" data-evl="${esc(v.id)}" data-d="5">${t('evLeave',5)}</button></span>`)+`</li>`).join(''):`<li class="note">${t('noneNow')}</li>`}
+document.addEventListener('click',e=>{const s=e.target.closest('[data-evs]');if(s){s.disabled=true;return adminCall(null,'adminEventSeen',s.dataset.evs)}
+  const l=e.target.closest('[data-evl]');if(l){l.disabled=true;return adminCall(null,'adminEventLeave',l.dataset.evl,+l.dataset.d)}});
+
+/* ================= refresh: button, return-to-app, every minute ================= */
+let refreshing=false,lastLoad=0;
+async function refresh(manual){if(!token||refreshing)return;refreshing=true;const b=$('#refBtn');b.classList.add('spin');
+  try{await load();lastLoad=Date.now();if(manual){b.title=t('updated')}}finally{refreshing=false;b.classList.remove('spin')}}
+$('#refBtn').addEventListener('click',()=>refresh(true));
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&Date.now()-lastLoad>15000)refresh()});
+setInterval(()=>{if(document.visibilityState==='visible'&&Date.now()-lastLoad>55000&&!document.activeElement?.matches?.('input,textarea,select'))refresh()},60000);
+{let y0=null;addEventListener('touchstart',e=>{y0=scrollY<=0?e.touches[0].clientY:null},{passive:true});
+ addEventListener('touchend',e=>{if(y0!==null&&e.changedTouches[0].clientY-y0>110)refresh(true);y0=null},{passive:true})}
 /* ---------- start ---------- */
 applyLang();
 if(!API){$('#status').textContent=t('noApi')}
