@@ -32,6 +32,7 @@ header.top{padding:calc(18px + env(safe-area-inset-top)) 0 4px}
 .toprow h1{font-size:clamp(19px,5.6vw,26px);margin-top:2px;white-space:nowrap}
 .logo{width:44px;height:44px;border-radius:14px;background:var(--acc);color:#fff;display:flex;align-items:center;justify-content:center;flex:none}
 .logo svg{width:24px;height:24px}
+.subseg{margin:4px 0 14px;display:flex;gap:4px;padding:4px;background:var(--card);border-radius:16px}.subseg button{flex:1;min-height:42px;border:0;border-radius:12px;background:transparent;font-weight:600;font-size:14px;color:var(--mut);cursor:pointer}.subseg button.on{background:var(--acc);color:#fff}
 #refBtn{width:40px;height:40px;border:1px solid var(--fieldb);background:var(--card);border-radius:50%;font-size:20px;font-weight:700;cursor:pointer;color:var(--acc);display:flex;align-items:center;justify-content:center;padding:0}
 #refBtn.spin{animation:sp 0.8s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
 #langBtn{min-height:40px;border:1px solid var(--fieldb);background:var(--card);border-radius:999px;padding:0 14px;font-weight:600;font-size:14px;cursor:pointer}
@@ -196,6 +197,7 @@ td.n,th.n{text-align:center;font-variant-numeric:tabular-nums}
 <main class="wrap">
 <div id="status"></div>
 <div class="banner" id="banner" hidden></div>
+<div class="seg subseg" id="subseg" hidden></div>
 
 <!-- ============ login ============ -->
 <section id="login" hidden>
@@ -212,27 +214,26 @@ td.n,th.n{text-align:center;font-variant-numeric:tabular-nums}
 <!-- ============ employee: home ============ -->
 <section id="home" hidden>
   <div id="homeAlerts" style="display:flex;flex-direction:column;gap:14px"></div>
+  <div id="homeAnn" style="display:flex;flex-direction:column;gap:14px"></div>
   <div id="homeTk" style="display:flex;flex-direction:column;gap:14px"></div>
   <div id="cal" style="display:flex;flex-direction:column;gap:12px"></div>
   <div class="card"><h2 data-i="upTitle"></h2><ul class="list" id="upList"></ul></div>
+</section>
+
+<!-- ============ employee: report (sick + special circumstances) ============ -->
+<section id="report" hidden>
   <div class="card">
-    <h2 data-i="evTitle"></h2>
-    <p class="note" data-i="evNote"></p>
-    <div class="chipgrid r2" id="evTypes"></div>
-    <div class="f"><label for="evDate" data-i="date"></label><div class="dt"><div class="show" aria-hidden="true"></div><input type="date" id="evDate"></div></div>
-    <div class="f"><label for="evNoteIn" data-i="noteOpt"></label><input id="evNoteIn" maxlength="300"></div>
-    <button class="btn" id="evSend" type="button" data-i="evSend"></button>
-    <div class="msg" id="evMsg" role="status"></div>
-    <ul class="list" id="evMine"></ul>
+    <h2 data-i="repTitle"></h2>
+    <p class="note" data-i="repNote"></p>
+    <div class="chipgrid r2" id="repTypes"></div>
+    <div class="f"><label for="repDate" data-i="date"></label><div class="dt"><div class="show" aria-hidden="true"></div><input type="date" id="repDate"></div></div>
+    <div id="repDaysBox" hidden style="display:flex;flex-direction:column;gap:6px"><span style="font-weight:600;font-size:14px" data-i="repDays"></span><div class="chipgrid" id="repDays"></div></div>
+    <div class="f" id="repNoteBox"><label for="repNoteIn" data-i="noteOpt"></label><input id="repNoteIn" maxlength="300"></div>
+    <p class="note" id="repHint"></p>
+    <button class="btn" id="repSend" type="button" data-i="evSend"></button>
+    <div class="msg" id="repMsg" role="status"></div>
   </div>
-  <div class="card">
-    <h2 data-i="sickTitle"></h2>
-    <p class="note" data-i="sickNote"></p>
-    <div class="f"><label for="sFrom" data-i="from"></label><div class="dt"><div class="show" aria-hidden="true"></div><input type="date" id="sFrom"></div></div>
-    <div class="chipgrid r3" id="sDays"></div>
-    <button class="btn" id="sSend" type="button" data-i="sickBtn"></button>
-    <div class="msg" id="sMsg" role="status"></div>
-  </div>
+  <div class="card"><h2 data-i="repMine"></h2><ul class="list" id="repList"></ul></div>
 </section>
 
 <!-- ============ employee: leave ============ -->
@@ -306,24 +307,22 @@ td.n,th.n{text-align:center;font-variant-numeric:tabular-nums}
 
 <!-- ============ admin: approvals ============ -->
 <section id="appr" hidden>
-  <div class="card" id="delegCard" hidden></div>
-  <div class="card"><h2 data-i="evAdminT"></h2><ul class="list pend" id="evList"></ul></div>
-  <div class="card"><h2 data-i="permPendT"></h2><ul class="list pend" id="permPend"></ul></div>
-  <div class="card"><h2 data-i="sickUpT"></h2><ul class="list pend" id="sickUp"></ul></div>
-  <div class="card"><h2 data-i="coversT"></h2><p class="note" data-i="coversNote"></p><ul class="list pend" id="coverList"></ul></div>
   <div class="card">
     <h2 data-i="pendTitle"></h2>
     <p class="note" data-i="pendNote"></p>
     <ul class="list pend" id="pendList"></ul>
     <div class="msg" id="apMsg" role="status"></div>
   </div>
-  <h2 style="font-size:20px;margin-top:4px" data-i="racksTitle"></h2>
-  <p class="note" data-i="racksNote"></p>
-  <div class="racks" id="racks"></div>
+  <div class="card"><h2 data-i="repAdminT"></h2><ul class="list pend" id="evList"></ul></div>
+  <div class="card"><h2 data-i="permPendT"></h2><ul class="list pend" id="permPend"></ul></div>
+  <div class="card"><h2 data-i="coversT"></h2><p class="note" data-i="coversNote"></p><ul class="list pend" id="coverList"></ul></div>
 </section>
 
 <!-- ============ admin: leave calendar ============ -->
 <section id="leaves" hidden>
+  <h2 style="font-size:20px;margin-top:4px" data-i="racksTitle"></h2>
+  <p class="note" data-i="racksNote"></p>
+  <div class="racks" id="racks"></div>
   <div class="card">
     <h2 data-i="addLeave"></h2>
     <form id="aLeaveForm" style="display:flex;flex-direction:column;gap:10px">
@@ -405,6 +404,22 @@ td.n,th.n{text-align:center;font-variant-numeric:tabular-nums}
 
 <!-- ============ admin: administration ============ -->
 <section id="admin" hidden>
+  <div class="card" id="annCard">
+    <h2 data-i="annNew"></h2>
+    <div class="f"><label for="annTitle" data-i="annTitleL"></label><input id="annTitle" maxlength="80"></div>
+    <div class="f"><label for="annBody" data-i="annBodyL"></label><textarea id="annBody" maxlength="600"></textarea></div>
+    <span style="font-weight:600;font-size:14px" data-i="annLevel"></span>
+    <div class="seg" id="annLevel"><button type="button" data-lv="normal" data-i="annNormal"></button><button type="button" data-lv="high" data-i="annHigh"></button></div>
+    <span style="font-weight:600;font-size:14px" data-i="annTo"></span>
+    <div class="seg" id="annAud"><button type="button" data-aud="all" data-i="annAll"></button><button type="button" data-aud="some" data-i="annSome"></button></div>
+    <div class="ppl" id="annPpl" hidden></div>
+    <div class="f"><label for="annUntil" data-i="annUntil"></label><div class="dt"><div class="show" aria-hidden="true"></div><input type="date" id="annUntil"></div></div>
+    <button class="btn" type="button" id="annPost" data-i="annPost"></button>
+    <div class="msg" id="annMsg" role="status"></div>
+    <ul class="list" id="annList"></ul>
+  </div>
+  <div class="card" id="diagCard" style="border:2px solid var(--acc)"><h2 data-i="diagT"></h2><div id="diagBody"></div><button type="button" class="btn" id="diagBtn" data-i="diagRun"></button></div>
+  <div class="card" id="delegCard" hidden></div>
   <div class="cols">
     <div style="display:flex;flex-direction:column;gap:14px">
       <div class="card"><h2 data-i="winTitle"></h2><p class="note" data-i="winNote"></p><div id="wins"></div></div>
@@ -487,9 +502,18 @@ td.n,th.n{text-align:center;font-variant-numeric:tabular-nums}
 {
 const T={
  pickDate:['اختاري التاريخ','Select date'],
- tHome:['الرئيسية','Home'],refresh:['تحديث','Refresh'],updated:['تم التحديث ✓','Updated ✓'],
+ tHome:['الرئيسية','Home'],annNew:['تنبيه للموظفين','Notice to staff'],annTitleL:['العنوان','Title'],annBodyL:['النص (اختياري)','Message (optional)'],
+ annLevel:['الأهمية','Priority'],annNormal:['عادي','Normal'],annHigh:['مهم','Important'],annTo:['يُرسل إلى','Send to'],annAll:['جميع الموظفين','All staff'],annSome:['موظفين محددين','Selected staff'],
+ annUntil:['يظهر حتى تاريخ (اختياري)','Show until (optional)'],annPost:['نشر وإرسال إشعار','Publish & notify'],annOk:['تم نشر التنبيه وإرسال إشعار للموظفين.','Published and staff notified.'],
+ annNeed:['يُرجى كتابة العنوان واختيار المستلمين.','Please add a title and choose recipients.'],annRead:['اطّلعت','Got it'],annImportant:['تنبيه مهم','Important notice'],annNotice:['تنبيه','Notice'],
+ annSeen:['اطّلع {0} من {1}','Seen by {0} of {1}'],annNotSeen:['لم يطّلع: {0}','Not seen: {0}'],annDel:['حذف','Delete'],annEnded:['منتهي','Ended'],annUntilL:['حتى {0}','Until {0}'],annOld:['تنبيهات سابقة','Earlier notices'],tReq:['الطلبات','Requests'],tSched:['الجدول','Roster'],segPm:['الشفت المسائي','Afternoon'],repAdminT:['بلاغات الموظفين','Staff reports'],sickWaitUp:['لم يُرفع في موارد بعد · تذكير {0} من 5','Not uploaded to Mawared yet · reminder {0} of 5'],sickDone:['معتمد في موارد ✓','Confirmed in Mawared ✓'],
+ diagT:['تشخيص الإشعارات','Notification check'],diagRun:['فحص + إرسال إشعار تجريبي','Check + send test'],diagKey:['مفتاح OneSignal','OneSignal key'],diagApp:['App ID','App ID'],diagMe:['إشعارات جوالك (admin)','Your phone (admin)'],diagMail:['البريد الاحتياطي','Backup email'],diagEmps:['الموظفون: إشعار {0} · بريد {1} · بدون {2}','Staff: push {0} · email {1} · none {2}'],diagNone:['بدون أي وسيلة: {0}','No channel: {0}'],diagLog:['آخر الإشعارات المرسلة','Latest notifications'],ok:['✓','✓'],missing:['غير مضبوط ','Not set '],tReport:['بلاغ','Report'],
+ repTitle:['بلاغ غياب أو ظرف خاص','Report an absence or circumstance'],repNote:['يصل البلاغ للمشرفة فوراً.','It reaches the supervisor immediately.'],
+ repSick:['إجازة مرضية','Sick leave'],repDays:['عدد الأيام','Number of days'],repMine:['بلاغاتي','My reports'],
+ repHintSick:['إذا كنت في Decontamination أو Sterile يُعيَّن لك بديل من IAP تلقائياً، وتصلك تذكيرات يومية لرفع السكليف في موارد.','If you are in Decontamination or Sterile, a replacement from IAP is assigned automatically, and you will get daily reminders to upload the sick leave in Mawared.'],
+ sickSt_wait:['لم يُرفع في موارد','Not uploaded yet'],sickSt_up:['بانتظار تأكيد المشرفة','Awaiting confirmation'],sickSt_ok:['معتمد ✓','Approved ✓'],refresh:['تحديث','Refresh'],updated:['تم التحديث ✓','Updated ✓'],
  evTitle:['إبلاغ المشرفة بظرف خاص','Notify the supervisor'],evNote:['يصل البلاغ للمشرفة فوراً.','Your report reaches the supervisor right away.'],
- evDeath:['🕊️ وفاة','🕊️ Bereavement'],evBirth:['👶 مولود','👶 New baby'],evMarriage:['💍 زواج','💍 Marriage'],evOther:['⚠️ ظرف طارئ','⚠️ Emergency'],
+ evDeath:['وفاة','Bereavement'],evBirth:['مولود','New baby'],evMarriage:['زواج','Marriage'],evOther:['ظرف طارئ','Emergency'],
  evSend:['إرسال البلاغ','Send'],evPick:['يُرجى اختيار نوع البلاغ.','Please choose a type.'],
  evOk_death:['أحسن الله عزاءك وغفر لفقيدك. تم إبلاغ المشرفة.','Our condolences. The supervisor has been notified.'],
  evOk_birth:['مبارك المولود! تم إبلاغ المشرفة.','Congratulations! The supervisor has been notified.'],
@@ -523,13 +547,13 @@ const T={
  noneNow:['لا يوجد حالياً.','Nothing at the moment.'],
  delegT:['التفويض أثناء غيابي','Acting supervisor while I am away'],delegNone:['لا يوجد نائب حالياً.','No acting supervisor.'],delegCur:['النائب الحالي: {0} · من {1} إلى {2}','Current: {0} · {1} to {2}'],
  delegWho:['النائب','Acting supervisor'],delegPerms:['الصلاحيات','Permissions'],delegSave:['حفظ التفويض وإشعار النائب','Save & notify'],delegEnd:['إنهاء التفويض الآن','End now'],
- delegLock:['🔒 لا يملكها النائب أبداً: الحسابات وكلمات المرور، الإعدادات والإشعارات، فترات الطلبات، الحذف، والتفويض.','🔒 Never allowed: accounts & passwords, settings & notifications, request windows, deleting, delegation.'],
+ delegLock:['لا يملكها النائب أبداً: الحسابات وكلمات المرور، الإعدادات والإشعارات، فترات الطلبات، الحذف، والتفويض.','Never allowed: accounts & passwords, settings & notifications, request windows, deleting, delegation.'],
  delegLog:['سجل إجراءات النائب','Acting supervisor log'],delegBanner:['تم تفويضك بصلاحيات المشرفة حتى {0}.','You are acting supervisor until {0}.'],
  dpAppr:['الموافقات','Approvals'],dpLeaves:['الإجازات','Leave'],dpRoster:['الجدول','Roster'],dpDuty:['المناوبات (On Call والتكليف)','Duty (On Call & holiday)'],dpStats:['الإحصائيات','Statistics'],
- oncSendT:['🚨 On Call · الجمعة والسبت','🚨 On Call · Friday & Saturday'],oncDay:['اليوم','Day'],oncTo:['المستلمون (من عملوا الأحد – الخميس)','Recipients (worked Sun–Thu)'],
+ oncSendT:['On Call · الجمعة والسبت','On Call · Friday & Saturday'],oncDay:['اليوم','Day'],oncTo:['المستلمون (من عملوا الأحد – الخميس)','Recipients (worked Sun–Thu)'],
  oncMsgDef:['مطلوب On Call. يُرجى التأكيد فوراً.','On Call needed. Please confirm now.'],oncSend:['إرسال إشعار مهم','Send urgent alert'],
  oncSum:['سيحضر {0} · اعتذر {1} · لم يرد {2}','Coming {0} · Declined {1} · No reply {2}'],sY:['سيحضر','Coming'],sN:['اعتذر','Declined'],sW:['لم يرد بعد','No reply'],
- byCall:[' (بعد الاتصال)',' (by phone)'],callBtn:['📞 اتصال','📞 Call'],noPhone:['لا يوجد رقم','No number'],oncClose:['إغلاق الطلب وحفظ النتائج','Close & save results'],
+ byCall:[' (بعد الاتصال)',' (by phone)'],callBtn:['اتصال','Call'],noPhone:['لا يوجد رقم','No number'],oncClose:['إغلاق الطلب وحفظ النتائج','Close & save results'],
  tkNew:['نشر تكليف جديد','Publish holiday duty'],tkOcc:['المناسبة','Occasion'],tkOtherPh:['اسم المناسبة','Occasion name'],tkAllowQ:['هل يختار الموظف شفته؟','Can staff choose their shift?'],
  tkYes:['نعم، يختار','Yes'],tkNo:['لا، أنا أحدد','No, I assign'],tkNeed:['عدد الموظفين المطلوب','Staff needed'],tkPublish:['نشر وإشعار الموظفين','Publish & notify'],
  tkPubOk:['تم نشر التكليف وإشعار جميع الموظفين.','Published and everyone notified.'],tkOpen:['مفتوح للتسجيل','Open'],tkClosed:['مغلق','Closed'],
@@ -748,16 +772,25 @@ $('#pwForm').addEventListener('submit',e=>{e.preventDefault();
     for(const id of ['#oldPw','#newPw','#newPw2'])$(id).value='';say(t('pwDone'),'ok','#aMsg');await load()})});
 
 /* ---------- tabs ---------- */
-const TABS={emp:[['home','tHome'],['leave','tLeave'],['perm','tPerm'],['prefs','tPrefs'],['account','tAcct']],admin:[['appr','tAppr'],['leaves','tLeaves'],['pstats','tPstats'],['duty','tDuty'],['roster','tRoster'],['admin','tAdmin'],['account','tAcct']]};
-const DGT={appr:'tAppr',leaves:'tLeaves',roster:'tRoster',duty:'tDuty',pstats:'tPstats'};
-const tabsFor=()=>role==='admin'?TABS.admin:role==='emp'?(DG?TABS.emp.slice(0,4).concat(DG.tabs.map(x=>[x,DGT[x]]),[['account','tAcct']]):TABS.emp):[];
+const TABS={emp:[['home','tHome'],['req','tReq'],['report','tReport'],['account','tAcct']],admin:[['appr','tAppr'],['sched','tSched'],['duty','tDuty'],['pstats','tPstats'],['admin','tAdmin']]};
+const GROUPS={req:{seg:[['leave','tLeave'],['perm','tPerm'],['prefs','segPm']]},sched:{seg:[['roster','tRoster'],['leaves','tLeaves']]},admin:{stack:['admin','account']}};
+const segSel={req:'leave',sched:'roster'};
+const segFor=g=>{const s=GROUPS[g].seg;return role==='emp'&&DG&&g==='sched'?s.filter(x=>DG.tabs.includes(x[0])):s};
+const tabsFor=()=>{if(role==='admin')return TABS.admin;if(role!=='emp')return[];if(!DG)return TABS.emp;
+  const x=TABS.emp.slice(0,3);if(DG.tabs.includes('appr'))x.push(['appr','tAppr']);if(DG.tabs.includes('roster')||DG.tabs.includes('leaves'))x.push(['sched','tSched']);
+  if(DG.tabs.includes('duty'))x.push(['duty','tDuty']);if(DG.tabs.includes('pstats'))x.push(['pstats','tPstats']);return x.concat([['account','tAcct']])};
 const pendingList=()=>(A?.leaves||[]).filter(l=>l.status==='pending');
 const apprCount=()=>A?(A.events||[]).filter(v=>v.status==='new').length+pendingList().length+(A.perms||[]).filter(p=>p.status==='pending').length+(A.sick||[]).filter(s=>s.status==='up').length:0;
 const isStaff=()=>role==='admin'||!!DG;
 function show(){
   const ok=role?tabsFor().map(x=>x[0]):['login'];if(!ok.includes(tab))tab=ok[0];
   document.body.classList.toggle('admin',role==='admin');
-  for(const s of $$('main section'))s.hidden=s.id!==tab;
+  let vis=[tab];const G=role&&GROUPS[tab];
+  if(G&&G.seg){const sg=segFor(tab);if(!sg.some(x=>x[0]===segSel[tab]))segSel[tab]=sg[0][0];vis=[segSel[tab]];
+    $('#subseg').innerHTML=sg.length>1?sg.map(([id,k])=>`<button type="button" data-seg="${id}" class="${segSel[tab]===id?'on':''}">${t(k)}</button>`).join(''):''}
+  else if(G&&G.stack)vis=G.stack;
+  $('#subseg').hidden=!(G&&G.seg&&segFor(tab).length>1);
+  for(const s of $$('main section'))s.hidden=!vis.includes(s.id);
   $('#tabsBar').hidden=!role;$('#refBtn').hidden=!role;$('#refBtn').setAttribute('aria-label',t('refresh'));lastLoad=Date.now();
   if(role){const np=isStaff()&&(role==='admin'||DG.tabs.includes('appr'))?apprCount():0;
     $('#tabs').innerHTML=tabsFor().map(([id,k])=>`<button type="button" data-tab="${id}" class="${tab===id?'on':''}">${t(k)}${id==='appr'&&np?`<span class="badge">${np}</span>`:''}</button>`).join('')}
@@ -768,6 +801,7 @@ function show(){
   $('#accMe').textContent=role==='admin'?t('acctAdmin'):E?t('acctEmp',E.name):'';
   if(role)render();else $('#gate').hidden=true}
 $('#tabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(b){tab=b.dataset.tab;show();scrollTo({top:0})}});
+$('#subseg').addEventListener('click',e=>{const b=e.target.closest('[data-seg]');if(b){segSel[tab]=b.dataset.seg;show();scrollTo({top:0})}});
 
 /* ---------- helpers ---------- */
 const emps=()=>(A?.employees||[]).filter(e=>e.active);
@@ -785,8 +819,8 @@ function rack(w,wm,pm,max){const ids=[...(wm[w]||[])],waits=[...(pm[w]||[])],n=i
   return `<div class="rack ${n>=max?'full':''}"><h4>${esc(range(w))}<small>${n>=max?t('full'):t('ofN',n,max)}</small></h4><ul class="people">${rows.join('')}</ul></div>`}
 
 function render(){
-  if(role==='emp'){renderHome();renderLeave();renderPerm();renderPrefs();renderGate()}
-  if(isStaff()&&A){renderAppr();renderLeaves();renderPstats();renderSchedule();renderDuty();if(role==='admin')renderAdmin()}
+  if(role==='emp'){renderHome();renderReport();renderLeave();renderPerm();renderPrefs();renderGate()}
+  if(isStaff()&&A){renderAppr();renderLeaves();renderPstats();renderSchedule();renderDuty();if(role==='admin'){renderAdmin();renderAnnAdmin()}}
   renderAccount()}
 
 /* ---------- employee: leave ---------- */
@@ -1012,7 +1046,7 @@ const arName=k=>{const n=AR[k][3];return T[n]?t(n):n};
 const dayOf=iso=>{const x=E?.cal?.[iso];if(x&&x.a)return x;const w=parse(iso).getDay();return w>=5?{a:'off',n:''}:{a:'',n:''}};
 const lDay=iso=>parse(iso).toLocaleDateString(loc(),{weekday:'long',day:'numeric',month:'long'});
 const nDaysTxt=n=>n===1?t('oneDay'):n===2?t('twoDays'):t('nDays',n);
-function renderHome(){renderHomeAlerts();renderHomeTk();renderCal();renderUp();renderEvents();renderSickForm()}
+function renderHome(){renderAnnHome();renderHomeAlerts();renderHomeTk();renderCal();renderUp()}
 function renderCal(){
   const Y=cm.getFullYear(),M=cm.getMonth(),nd=new Date(Y,M+1,0).getDate(),off=new Date(Y,M,1).getDay(),td=key(today);
   if(!cSel||cSel.slice(0,7)!==mKey(cm))cSel=td.slice(0,7)===mKey(cm)?td:mKey(cm)+'-01';
@@ -1042,7 +1076,7 @@ function renderUp(){const td=key(today),tm=key(addD(today,1)),out=[];
   out.push(t('upBal',hm(Math.max(0,(E.permMax||480)-used))));
   $('#upList').innerHTML=out.map(x=>`<li><span>${esc(x)}</span></li>`).join('')}
 function renderHomeAlerts(){const td=key(today),parts=[];
-  (E.onc||[]).forEach(o=>parts.push(`<div class="alert red" role="alert"><div class="h"><span aria-hidden="true" style="font-size:26px">🚨</span><span><b>${t('oncT')}</b><br><span style="font-size:14px;opacity:.9">${esc(o.days.map(lDay).join(' · '))}</span></span></div>
+  (E.onc||[]).forEach(o=>parts.push(`<div class="alert red" role="alert"><div class="h"><span aria-hidden="true" style="font-size:26px"></span><span><b>${t('oncT')}</b><br><span style="font-size:14px;opacity:.9">${esc(o.days.map(lDay).join(' · '))}</span></span></div>
     <span style="font-size:14px">${esc(o.msg)}</span><span style="font-size:12px;opacity:.85">${t('oncMust')}</span>
     <div class="two"><button type="button" class="btn white" data-onc="${esc(o.id)}" data-v="1">${t('oncYes')}</button><button type="button" class="btn outline" data-onc="${esc(o.id)}" data-v="0">${t('oncNo')}</button></div></div>`));
   (E.sick||[]).filter(s=>s.status!=='ok').forEach(s=>parts.push(`<div class="alert pink" role="alert"><div class="h"><span class="ex" aria-hidden="true">!</span><span><b>${t('sickAlertT')}</b><br><span style="font-size:13px;color:#7a3040">${t('sickAlertN')}</span></span></div>
@@ -1057,18 +1091,33 @@ function renderHomeTk(){
     const btns=m?`<button type="button" class="btn plain" data-tkc="${esc(k.id)}">${t('tkCancel')}</button>`:
       (k.allow?k.shifts.map(sh=>`<button type="button" class="btn" style="flex:1" data-tkr="${esc(k.id)}" data-sh="${esc(sh)}">${full?t('tkRes')+' · ':''}${esc(sh)}</button>`).join(''):`<button type="button" class="btn" style="flex:1" data-tkr="${esc(k.id)}" data-sh="">${full?t('tkRes'):t('tkReg')}</button>`);
     return `<div class="card tkcard"><span class="tklbl">${t('tkAvail')}</span><h2>${esc(k.name)}</h2><span>${esc(rng)}</span><span class="note">${esc(info)}</span>${!m&&k.allow?`<b style="font-size:14px">${t('tkPickShift')}</b>`:''}<div style="display:flex;gap:8px;flex-wrap:wrap">${btns}</div></div>`}).join('')}
-function renderSickForm(){if(!$('#sFrom').value)$('#sFrom').value=key(today);
-  $('#sDays').innerHTML=[1,2,3].map(n=>`<button type="button" class="cb ${sDaysV===n?'on':''}" data-sd="${n}">${t('d'+n)}</button>`).join('')}
-$('#sDays').addEventListener('click',e=>{const b=e.target.closest('[data-sd]');if(b){sDaysV=+b.dataset.sd;renderSickForm()}});
-$('#sSend').addEventListener('click',()=>busy($('#sSend'),async()=>{const r=await call('submitSick',token,$('#sFrom').value,sDaysV);
-  if(r.error)return say(errText(r.error),'bad','#sMsg');say(t('sickOk')+(r.subs&&r.subs.length?t('sickSubs',r.subs.join('، ')):''),'ok','#sMsg');await load()}));
 
+
+/* ================= v4.2: merged report (sick + circumstances) ================= */
+const REP=[['sick','repSick'],['death','evDeath'],['birth','evBirth'],['marriage','evMarriage'],['other','evOther']];let repType='',repDaysV=1;
+function renderReport(){if(!$('#repDate').value)$('#repDate').value=key(today);
+  $('#repTypes').innerHTML=REP.map(([k,l])=>`<button type="button" class="cb ${repType===k?'on':''}" data-rep="${k}" ${k==='sick'?'style="grid-column:1 / -1"':''}>${t(l)}</button>`).join('');
+  $('#repDaysBox').hidden=repType!=='sick';
+  $('#repDays').innerHTML=[1,2,3,4,5].map(n=>`<button type="button" class="cb ${repDaysV===n?'on':''}" data-rd="${n}">${n}</button>`).join('');
+  $('#repHint').textContent=repType==='sick'?t('repHintSick'):'';$('#repHint').hidden=repType!=='sick';
+  const items=(E.sick||[]).map(s=>({d:s.from,txt:t('repSick')+' · '+fmt(parse(s.from))+' · '+nDaysTxt(s.days),st:t('sickSt_'+s.status),w:s.status!=='ok'}))
+    .concat((E.events||[]).map(v=>({d:v.date,txt:t(EVT.find(x=>x[0]===v.type)[1])+' · '+fmt(parse(v.date)),st:v.status==='leave'?t('evStLeave',nDaysTxt(v.leaveDays)):t(v.status==='seen'?'evStSeen':'evStNew'),w:v.status==='new'})))
+    .sort((a,b)=>a.d<b.d?1:-1).slice(0,10);
+  $('#repList').innerHTML=items.length?items.map(x=>`<li><span>${esc(x.txt)}</span><span class="tag ${x.w?'wait':''}">${esc(x.st)}</span></li>`).join(''):`<li class="note">${t('noneNow')}</li>`}
+$('#repTypes').addEventListener('click',e=>{const b=e.target.closest('[data-rep]');if(b){repType=b.dataset.rep;renderReport()}});
+$('#repDays').addEventListener('click',e=>{const b=e.target.closest('[data-rd]');if(b){repDaysV=+b.dataset.rd;renderReport()}});
+$('#repSend').addEventListener('click',()=>{if(!repType)return say(t('evPick'),'bad','#repMsg');busy($('#repSend'),async()=>{
+  const ty=repType,d=$('#repDate').value;
+  const r=ty==='sick'?await call('submitSick',token,d,repDaysV):await call('submitEvent',token,ty,d,$('#repNoteIn').value);
+  if(r.error)return say(errText(r.error),'bad','#repMsg');
+  repType='';repDaysV=1;$('#repNoteIn').value='';await load();
+  say(ty==='sick'?t('sickOk')+(r.subs&&r.subs.length?t('sickSubs',r.subs.join('، ')):''):t('evOk_'+ty),'ok','#repMsg')})});
 /* ================= v4: approvals extras ================= */
 function renderApprX(){const td=key(today);renderEvAdmin();
   const pp=(A.perms||[]).filter(p=>p.status==='pending').sort((a,b)=>a.date<b.date?-1:1);
   $('#permPend').innerHTML=pp.length?pp.map(p=>`<li><span><b>${esc(name(p.empId))}</b><small>${esc(fmt(parse(p.date)))} · ${esc(p.time)} · ${esc(durLabel(p.minutes))} · ${esc(p.reason)}</small></span><span class="acts"><button class="btn sm" data-pdec="${esc(p.id)}" data-v="1">${t('approve')}</button><button class="btn sm plain" data-pdec="${esc(p.id)}" data-v="0">${t('reject')}</button></span></li>`).join(''):`<li class="note">${t('noneNow')}</li>`;
-  const su=(A.sick||[]).filter(s=>s.status==='up');
-  $('#sickUp').innerHTML=su.length?su.map(s=>`<li><span><b>${esc(name(s.empId))}</b><small>${esc(lDay(s.from))} · ${esc(nDaysTxt(s.days))}</small></span><span class="acts"><button class="btn sm" data-sdec="${esc(s.id)}" data-v="1">${t('sickOkBtn')}</button><button class="btn sm plain" data-sdec="${esc(s.id)}" data-v="0">${t('sickNoBtn')}</button></span></li>`).join(''):`<li class="note">${t('noneNow')}</li>`;
+  const su=[];
+  if(false)$('#sickUp').innerHTML=su.length?su.map(s=>`<li><span><b>${esc(name(s.empId))}</b><small>${esc(lDay(s.from))} · ${esc(nDaysTxt(s.days))}</small></span><span class="acts"><button class="btn sm" data-sdec="${esc(s.id)}" data-v="1">${t('sickOkBtn')}</button><button class="btn sm plain" data-sdec="${esc(s.id)}" data-v="0">${t('sickNoBtn')}</button></span></li>`).join(''):`<li class="note">${t('noneNow')}</li>`;
   const cv=(A.covers||[]).filter(c=>c.date>=td).sort((a,b)=>a.date<b.date?-1:1);
   $('#coverList').innerHTML=cv.length?cv.map(c=>`<li><span><b>${esc(lDay(c.date))} · ${esc(c.area)}</b><small>${esc(c.absent)} (${esc(c.why)}) ← ${esc(c.sub||t('noSub'))}</small></span><button class="btn sm plain" data-swap="${esc(c.id)}">${t('swap')}</button></li>`).join(''):`<li class="note">${t('noneNow')}</li>`;
   const dc=$('#delegCard');dc.hidden=role!=='admin';if(role!=='admin')return;
@@ -1157,17 +1206,14 @@ document.addEventListener('click',async e=>{
 
 /* ================= v4.1: staff reports ================= */
 const EVT=[['death','evDeath'],['birth','evBirth'],['marriage','evMarriage'],['other','evOther']];let evType='';
-function renderEvents(){if(!$('#evDate').value)$('#evDate').value=key(today);
-  $('#evTypes').innerHTML=EVT.map(([k,l])=>`<button type="button" class="cb ${evType===k?'on':''}" data-evt="${k}">${t(l)}</button>`).join('');
-  const st=v=>v.status==='leave'?t('evStLeave',nDaysTxt(v.leaveDays)):t(v.status==='seen'?'evStSeen':'evStNew');
-  $('#evMine').innerHTML=(E.events||[]).slice(0,5).map(v=>`<li><span>${t(EVT.find(x=>x[0]===v.type)[1])} · ${esc(fmt(parse(v.date)))}</span><span class="tag ${v.status==='new'?'wait':''}">${esc(st(v))}</span></li>`).join('')}
-$('#evTypes').addEventListener('click',e=>{const b=e.target.closest('[data-evt]');if(b){evType=b.dataset.evt;renderEvents()}});
-$('#evSend').addEventListener('click',()=>{if(!evType)return say(t('evPick'),'bad','#evMsg');busy($('#evSend'),async()=>{
-  const ty=evType,r=await call('submitEvent',token,ty,$('#evDate').value,$('#evNoteIn').value);if(r.error)return say(errText(r.error),'bad','#evMsg');
-  evType='';$('#evNoteIn').value='';await load();say(t('evOk_'+ty),'ok','#evMsg')})});
-function renderEvAdmin(){const vs=(A.events||[]).filter(v=>v.status==='new'||v.date>=key(addD(today,-14)));
-  $('#evList').innerHTML=vs.length?vs.map(v=>`<li style="flex-wrap:wrap"><span><b>${t(EVT.find(x=>x[0]===v.type)[1])} · ${esc(name(v.empId))}</b><small>${esc(lDay(v.date))}${v.note?' · '+esc(v.note):''}</small></span>`+
-    (v.status==='leave'?`<span class="tag">${esc(t('evStLeave',nDaysTxt(v.leaveDays)))}</span>`:`<span class="acts">${v.status==='new'?`<button class="btn sm plain" data-evs="${esc(v.id)}">${t('evSeen')}</button>`:''}<button class="btn sm" data-evl="${esc(v.id)}" data-d="3">${t('evLeave',3)}</button><button class="btn sm" data-evl="${esc(v.id)}" data-d="5">${t('evLeave',5)}</button></span>`)+`</li>`).join(''):`<li class="note">${t('noneNow')}</li>`}
+function renderEvAdmin(){const since=key(addD(today,-21));
+  const ev=(A.events||[]).filter(v=>v.status==='new'||v.date>=since).map(v=>({d:v.date,html:`<li style="flex-wrap:wrap"><span><b>${t(EVT.find(x=>x[0]===v.type)[1])} · ${esc(name(v.empId))}</b><small>${esc(lDay(v.date))}${v.note?' · '+esc(v.note):''}</small></span>`+
+    (v.status==='leave'?`<span class="tag">${esc(t('evStLeave',nDaysTxt(v.leaveDays)))}</span>`:`<span class="acts">${v.status==='new'?`<button class="btn sm plain" data-evs="${esc(v.id)}">${t('evSeen')}</button>`:''}<button class="btn sm" data-evl="${esc(v.id)}" data-d="3">${t('evLeave',3)}</button><button class="btn sm" data-evl="${esc(v.id)}" data-d="5">${t('evLeave',5)}</button></span>`)+`</li>`}));
+  const sk=(A.sick||[]).filter(s=>s.status!=='ok'||s.from>=since).map(s=>({d:s.from,html:`<li style="flex-wrap:wrap"><span><b>${t('repSick')} · ${esc(name(s.empId))}</b><small>${esc(lDay(s.from))} · ${esc(nDaysTxt(s.days))}</small></span>`+
+    (s.status==='up'?`<span class="acts"><button class="btn sm" data-sdec="${esc(s.id)}" data-v="1">${t('sickOkBtn')}</button><button class="btn sm plain" data-sdec="${esc(s.id)}" data-v="0">${t('sickNoBtn')}</button></span>`:
+     s.status==='ok'?`<span class="tag">${t('sickDone')}</span>`:`<span class="tag wait">${esc(t('sickWaitUp',Math.min(5,s.sent)))}</span>`)+`</li>`}));
+  const all=ev.concat(sk).sort((a,b)=>a.d<b.d?1:-1);
+  $('#evList').innerHTML=all.length?all.map(x=>x.html).join(''):`<li class="note">${t('noneNow')}</li>`}
 document.addEventListener('click',e=>{const s=e.target.closest('[data-evs]');if(s){s.disabled=true;return adminCall(null,'adminEventSeen',s.dataset.evs)}
   const l=e.target.closest('[data-evl]');if(l){l.disabled=true;return adminCall(null,'adminEventLeave',l.dataset.evl,+l.dataset.d)}});
 
@@ -1180,6 +1226,36 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
 setInterval(()=>{if(document.visibilityState==='visible'&&Date.now()-lastLoad>55000&&!document.activeElement?.matches?.('input,textarea,select'))refresh()},60000);
 {let y0=null;addEventListener('touchstart',e=>{y0=scrollY<=0?e.touches[0].clientY:null},{passive:true});
  addEventListener('touchend',e=>{if(y0!==null&&e.changedTouches[0].clientY-y0>110)refresh(true);y0=null},{passive:true})}
+
+/* ================= notification diagnostics ================= */
+const who=s=>{const n=String(s||'').split(',').filter(Boolean).map(x=>x==='admin'?(lang==='en'?'Supervisor':'المشرفة'):name(x.replace(/^emp_/,'')));return n.length>3?n.slice(0,3).join('، ')+' +'+(n.length-3):n.join('، ')};
+function renderDiag(d){if(!d){$('#diagBody').innerHTML='';return}
+  const row=(l,v,ok)=>`<li><span>${l}</span><span class="tag ${ok?'':'bad'}">${esc(v)}</span></li>`;
+  $('#diagBody').innerHTML=`<ul class="list">${row(t('diagApp'),d.appId?t('ok'):t('missing'),d.appId)}${row(t('diagKey'),d.key?(t('ok')+' '+d.keyType):t('missing'),d.key)}${row(t('diagMe'),d.adminPush==='on'?t('pushOn'):t('pushOff'),d.adminPush==='on')}${row(t('diagMail'),d.adminEmail||'—',!!d.adminEmail)}</ul>
+   <p class="note">${esc(t('diagEmps',d.empPush,d.empEmail,d.empNone.length))}${d.empNone.length?'<br>'+esc(t('diagNone',d.empNone.join('، '))):''}</p>
+   <b style="font-size:14px">${t('diagLog')}</b><ul class="list">${d.log.map(x=>`<li style="flex-direction:column;align-items:flex-start;gap:2px"><span style="word-break:break-word"><b style="font-weight:600">${esc(x.title)}</b> · ${esc(x.channel)} → ${esc(who(x.to))}</span><small dir="ltr" style="color:var(--mut);word-break:break-all">${esc(x.at)} · ${esc(x.result)}</small></li>`).join('')||`<li class="note">${t('noneNow')}</li>`}</ul>`}
+$('#diagBtn').addEventListener('click',()=>busy($('#diagBtn'),async()=>{const r=await call('adminNotifyDiag',token,true);if(!r.error)setTimeout(async()=>{const r2=await call('adminNotifyDiag',token,false);renderDiag(r2.error?r:r2)},2500);renderDiag(r.error?null:r)}));
+
+/* ================= announcements ================= */
+let annLv='normal',annAudV='all',annSel=[];
+function renderAnnHome(){const a=E.ann||[],un=a.filter(x=>!x.read),rd=a.filter(x=>x.read);
+  $('#homeAnn').innerHTML=un.map(x=>`<div class="card" style="border:2px solid ${x.level==='high'?'#B91C1C':'var(--acc)'};${x.level==='high'?'background:#FFF5F5':''}">
+    <span class="tklbl" style="color:${x.level==='high'?'#B91C1C':'var(--acc)'}">${t(x.level==='high'?'annImportant':'annNotice')} · ${esc(fmt(parse(x.at.slice(0,10))))}</span><h2>${esc(x.title)}</h2>${x.body?`<p style="margin:0;white-space:pre-wrap">${esc(x.body)}</p>`:''}
+    <button type="button" class="btn ${x.level==='high'?'red':''}" data-annr="${esc(x.id)}">${t('annRead')}</button></div>`).join('')+
+    (rd.length?`<details class="card"><summary style="cursor:pointer;font-weight:600">${t('annOld')} (${rd.length})</summary><ul class="list">${rd.map(x=>`<li style="flex-direction:column;align-items:flex-start"><b style="font-weight:600">${esc(x.title)}</b>${x.body?`<small style="white-space:pre-wrap">${esc(x.body)}</small>`:''}</li>`).join('')}</ul></details>`:'')}
+function renderAnnAdmin(){if(!A||role!=='admin')return;
+  for(const b of $$('[data-lv]'))b.classList.toggle('on',b.dataset.lv===annLv);for(const b of $$('[data-aud]'))b.classList.toggle('on',b.dataset.aud===annAudV);
+  $('#annPpl').hidden=annAudV!=='some';$('#annPpl').innerHTML=emps().map(e=>`<button type="button" class="${annSel.includes(e.id)?'on':''}" data-annp="${esc(e.id)}">${esc(e.name)}</button>`).join('');
+  $('#annList').innerHTML=(A.ann||[]).map(x=>`<li style="flex-wrap:wrap"><span><b style="font-weight:600">${x.level==='high'?`<span class="tag bad">${t('annHigh')}</span> `:''}${esc(x.title)}</b><small>${esc(fmt(parse(x.at.slice(0,10)))+' · '+x.at.slice(11))}${x.until?' · '+esc(t('annUntilL',fmt(parse(x.until)))):''}${x.active?'':' · '+t('annEnded')}</small>
+    <small>${esc(t('annSeen',x.readN,x.total))}${x.unread.length&&x.unread.length<=12?' · '+esc(t('annNotSeen',x.unread.join('، '))):''}</small></span><button class="lnk" data-annd="${esc(x.id)}">${t('annDel')}</button></li>`).join('')}
+$('#annCard').addEventListener('click',e=>{const l=e.target.closest('[data-lv]');if(l){annLv=l.dataset.lv;return renderAnnAdmin()}
+  const a=e.target.closest('[data-aud]');if(a){annAudV=a.dataset.aud;return renderAnnAdmin()}
+  const p=e.target.closest('[data-annp]');if(p){const id=p.dataset.annp;annSel=annSel.includes(id)?annSel.filter(x=>x!==id):[...annSel,id];return renderAnnAdmin()}
+  const d=e.target.closest('[data-annd]');if(d){if(!d.dataset.armed){d.dataset.armed='1';d.textContent=t('confirm');return}d.disabled=true;return adminCall(null,'adminAnnDelete',d.dataset.annd)}
+  if(e.target.id==='annPost'){const ti=$('#annTitle').value.trim();if(!ti||(annAudV==='some'&&!annSel.length))return say(t('annNeed'),'bad','#annMsg');
+    busy(e.target,async()=>{const r=await call('adminAnnPost',token,{title:ti,body:$('#annBody').value,level:annLv,all:annAudV==='all',to:annSel,until:$('#annUntil').value});
+      if(r.error)return say(errText(r.error),'bad','#annMsg');A=r;$('#annTitle').value='';$('#annBody').value='';$('#annUntil').value='';annSel=[];show();say(t('annOk'),'ok','#annMsg')})}});
+document.addEventListener('click',async e=>{const r=e.target.closest('[data-annr]');if(r){r.disabled=true;await call('annRead',token,r.dataset.annr);return load()}});
 /* ---------- start ---------- */
 applyLang();
 if(!API){$('#status').textContent=t('noApi')}
