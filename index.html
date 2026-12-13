@@ -502,7 +502,7 @@ td.n,th.n{text-align:center;font-variant-numeric:tabular-nums}
 {
 const T={
  pickDate:['اختاري التاريخ','Select date'],
- tHome:['الرئيسية','Home'],hNoKey:['تنبيه: إشعارات الجوال لا تعمل لأن App ID أو مفتاح OneSignal غير محفوظ. افتحي «الإدارة» ← إعدادات الإشعارات واحفظيهما.','Phone notifications are off because the OneSignal App ID or key is not saved. Open Admin → Notification settings.'],hNoPush:['تنبيه: جوالك غير مربوط بالإشعارات. من «الإدارة» ← حسابي اضغطي «تفعيل الإشعارات».','Your phone is not linked for notifications. Turn them on in Admin → Account.'],annNew:['تنبيه للموظفين','Notice to staff'],annTitleL:['العنوان','Title'],annBodyL:['النص (اختياري)','Message (optional)'],
+ tHome:['الرئيسية','Home'],diagDev:['هذا الجهاز','This device'],linkDev:['ربط هذا الجوال بإشعاراتي الآن','Link this phone to my notifications now'],linked:['تم الربط ✓ اضغطي «فحص + إرسال إشعار تجريبي»','Linked ✓ now tap the test button'],hNoKey:['تنبيه: إشعارات الجوال لا تعمل لأن App ID أو مفتاح OneSignal غير محفوظ. افتحي «الإدارة» ← إعدادات الإشعارات واحفظيهما.','Phone notifications are off because the OneSignal App ID or key is not saved. Open Admin → Notification settings.'],hNoPush:['تنبيه: جوالك غير مربوط بالإشعارات. من «الإدارة» ← حسابي اضغطي «تفعيل الإشعارات».','Your phone is not linked for notifications. Turn them on in Admin → Account.'],annNew:['تنبيه للموظفين','Notice to staff'],annTitleL:['العنوان','Title'],annBodyL:['النص (اختياري)','Message (optional)'],
  annLevel:['الأهمية','Priority'],annNormal:['عادي','Normal'],annHigh:['مهم','Important'],annTo:['يُرسل إلى','Send to'],annAll:['جميع الموظفين','All staff'],annSome:['موظفين محددين','Selected staff'],
  annUntil:['يظهر حتى تاريخ (اختياري)','Show until (optional)'],annPost:['نشر وإرسال إشعار','Publish & notify'],annOk:['تم نشر التنبيه وإرسال إشعار للموظفين.','Published and staff notified.'],
  annNeed:['يُرجى كتابة العنوان واختيار المستلمين.','Please add a title and choose recipients.'],annRead:['اطّلعت','Got it'],annImportant:['تنبيه مهم','Important notice'],annNotice:['تنبيه','Notice'],
@@ -731,7 +731,7 @@ async function syncPush(){
   if(!push.on)return;
   const cur=role==='admin'?A?.notify?.adminPush:E?.push;
   if(cur!=='on'){const r=await call('setNotify',token,{push:'on'});if(!r.error){if(role==='admin'&&A){A.notify.adminPush='on';if(A.health)A.health.push=true}else if(E)E.push='on';show()}}}
-async function enablePush(){if(!OS)return;try{await OS.Notifications.requestPermission()}catch(e){}try{await OS.User.PushSubscription.optIn()}catch(e){}refreshPush()}
+async function enablePush(){if(!OS)return;try{await OS.Notifications.requestPermission()}catch(e){}try{if(ext)await OS.login(ext)}catch(e){}try{await OS.User.PushSubscription.optIn()}catch(e){}if(token)await call('setNotify',token,{push:'on'});refreshPush()}
 function pushHelp(){
   if(push.on)return'';
   if(isIOS&&!standalone)return `<p style="margin:0;font-weight:600">${t('iosInstall')}</p><ol class="steps"><li>${t('iosStep1')}</li><li>${t('iosStep2')}</li><li>${t('iosStep3')}</li></ol>`;
@@ -1238,9 +1238,14 @@ setInterval(()=>{if(document.visibilityState==='visible'&&Date.now()-lastLoad>55
 const who=s=>{const n=String(s||'').split(',').filter(Boolean).map(x=>x==='admin'?(lang==='en'?'Supervisor':'المشرفة'):name(x.replace(/^emp_/,'')));return n.length>3?n.slice(0,3).join('، ')+' +'+(n.length-3):n.join('، ')};
 function renderDiag(d){if(!d){$('#diagBody').innerHTML='';return}
   const row=(l,v,ok)=>`<li><span>${l}</span><span class="tag ${ok?'':'bad'}">${esc(v)}</span></li>`;
-  $('#diagBody').innerHTML=`<ul class="list">${row(t('diagApp'),d.appId?t('ok'):t('missing'),d.appId)}${row(t('diagKey'),d.key?(t('ok')+' '+d.keyType):t('missing'),d.key)}${row(t('diagMe'),d.adminPush==='on'?t('pushOn'):t('pushOff'),d.adminPush==='on')}${row(t('diagMail'),d.adminEmail||'—',!!d.adminEmail)}</ul>
+  let dev='';try{dev=OS?(OS.User.externalId||'—')+' · '+(OS.User.PushSubscription.optedIn?'subscribed':'not subscribed'):'OneSignal not loaded'}catch(_){dev='?'}
+  $('#diagBody').innerHTML=`<p class="note" dir="ltr" style="font-size:12px">${t('diagDev')}: ${esc(dev)} · ext=${esc(ext||'')}</p><button type="button" class="btn ghost" id="linkDev">${t('linkDev')}</button><ul class="list">${row(t('diagApp'),d.appId?t('ok'):t('missing'),d.appId)}${row(t('diagKey'),d.key?(t('ok')+' '+d.keyType):t('missing'),d.key)}${row(t('diagMe'),d.adminPush==='on'?t('pushOn'):t('pushOff'),d.adminPush==='on')}${row(t('diagMail'),d.adminEmail||'—',!!d.adminEmail)}</ul>
    <p class="note">${esc(t('diagEmps',d.empPush,d.empEmail,d.empNone.length))}${d.empNone.length?'<br>'+esc(t('diagNone',d.empNone.join('، '))):''}</p>
    <b style="font-size:14px">${t('diagLog')}</b><ul class="list">${d.log.map(x=>`<li style="flex-direction:column;align-items:flex-start;gap:2px"><span style="word-break:break-word"><b style="font-weight:600">${esc(x.title)}</b> · ${esc(x.channel)} → ${esc(who(x.to))}</span><small dir="ltr" style="color:var(--mut);word-break:break-all">${esc(x.at)} · ${esc(x.result)}</small></li>`).join('')||`<li class="note">${t('noneNow')}</li>`}</ul>`}
+document.addEventListener('click',async e=>{if(e.target.id!=='linkDev')return;const b=e.target;b.disabled=true;
+  try{if(OS){try{await OS.Notifications.requestPermission()}catch(_){}try{await OS.login(ext)}catch(_){}try{await OS.User.PushSubscription.optIn()}catch(_){}}}finally{}
+  const r=await call('setNotify',token,{push:'on'});if(!r.error&&A){A.notify.adminPush='on';if(A.health)A.health.push=true}
+  b.textContent=t('linked');b.disabled=false;const d=await call('adminNotifyDiag',token,false);if(!d.error)renderDiag(d)});
 $('#diagBtn').addEventListener('click',()=>busy($('#diagBtn'),async()=>{const r=await call('adminNotifyDiag',token,true);if(!r.error)setTimeout(async()=>{const r2=await call('adminNotifyDiag',token,false);renderDiag(r2.error?r:r2)},2500);renderDiag(r.error?null:r)}));
 
 /* ================= announcements ================= */
